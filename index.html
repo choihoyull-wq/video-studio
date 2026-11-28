@@ -13,12 +13,12 @@
 <button aria-selected="false" data-target="2" type="button"><span class="name">🎵 TRACKLIST 생성기</span><span class="desc">여러 곡의 유튜브 챕터</span></button>
 <button aria-selected="false" data-target="3" type="button"><span class="name">🎤 가사 타임트랙 생성기</span><span class="desc">가사 시작 시간 기록 · TXT 저장</span></button><button aria-selected="false" data-target="4" type="button"><span class="name">🎤 리릭비디오 제작기</span><span class="desc">MP3 + SRT</span></button></nav><section class="shop-links" aria-label="쇼핑몰 상품 관리"><h2>🛍️ 쇼핑몰 상품 관리</h2><a class="shop-admin" href="https://choihoyull-wq.github.io/shopping-links/admin.html" target="_blank" rel="noopener noreferrer">통합 상품 관리자 ↗</a><div class="shop-pair"><a href="https://choihoyull-wq.github.io/shopping-links/temppal/" target="_blank" rel="noopener noreferrer">템빨살림 ↗</a><a href="https://choihoyull-wq.github.io/shopping-links/kokjangteo/" target="_blank" rel="noopener noreferrer">콕장터 ↗</a></div></section><div class="note">파일은 이 PC의 브라우저에서 처리돼요.<br/>메뉴를 바꿔도 각 화면은 유지됩니다.<br/>영상 녹화 중에는 메뉴를 바꾸지 마세요.<br/>곡별 TXT · JSON은 별도로 저장해 주세요.</div></aside><main><div class="top"><h1 id="pageTitle">쇼츠 · 일반 영상 편집기</h1><span id="pageSub">이미지와 음악으로 영상 제작</span></div><div class="workspace"><iframe allow="clipboard-read; clipboard-write" class="toolframe active" id="tool0" loading="eager" srcdoc="&lt;!DOCTYPE html&gt;
 
-&lt;html lang=&quot;ko&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;/&gt;&lt;meta content=&quot;width=device-width,initial-scale=1&quot; name=&quot;viewport&quot;/&gt;&lt;title&gt;Daily Mellow | Video &amp;amp; Shorts Editor&lt;/title&gt;&lt;style&gt;body{margin:0;background:#101722;color:#e9f0fa;font-family:Arial,&#x27;Malgun Gothic&#x27;,sans-serif}header{padding:20px 28px;background:#192536}h1{margin:0;font-size:24px}small{color:#aebed2}.layout{display:grid;grid-template-columns:minmax(320px,460px) 1fr;gap:24px;padding:24px;max-width:1350px;margin:auto}.panel{background:#1b293a;border-radius:14px;padding:20px}label{display:block;margin:14px 0 6px;color:#d8e5f3}input,select,button{box-sizing:border-box;width:100%;padding:11px;border-radius:8px;border:1px solid #44576e;background:#101a28;color:white}input[type=checkbox]{width:auto}input[type=range]{padding:0}button{background:#4988da;border:0;font-weight:bold;cursor:pointer;margin-top:12px}button:disabled{opacity:.5;cursor:wait}.hint{color:#b8c7d7;font-size:13px;line-height:1.6}.preview{display:flex;justify-content:center;align-items:center;background:#0c111b;border-radius:12px;padding:12px;min-height:400px}canvas{max-width:100%;max-height:70vh;background:black;box-shadow:0 0 12px #000}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.status{min-height:40px;color:#a9d7ff;line-height:1.5}.file{font-size:13px}.image-list{display:grid;gap:8px;margin-top:10px}.image-item{display:flex;align-items:center;gap:10px;background:#111d2c;border:1px solid #344b62;border-radius:9px;padding:8px}.image-item img{width:48px;height:62px;object-fit:cover;border-radius:5px}.image-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}.image-actions{display:flex;gap:5px}.image-actions button{width:38px;margin:0;padding:7px}.image-actions button:disabled{opacity:.3}@media(max-width:800px){.layout{grid-template-columns:1fr}.preview{min-height:250px}}#shortQuickShift .row{grid-template-columns:repeat(2,minmax(0,1fr))}#shortQuickShift button{font-size:13px}#shortQuickShift select{max-width:100%}
+&lt;html lang=&quot;ko&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;/&gt;&lt;meta content=&quot;width=device-width,initial-scale=1&quot; name=&quot;viewport&quot;/&gt;&lt;title&gt;영상 편집기&lt;/title&gt;&lt;style&gt;body{margin:0;background:#101722;color:#e9f0fa;font-family:Arial,&#x27;Malgun Gothic&#x27;,sans-serif}header{padding:20px 28px;background:#192536}h1{margin:0;font-size:24px}small{color:#aebed2}.layout{display:grid;grid-template-columns:minmax(320px,460px) 1fr;gap:24px;padding:24px;max-width:1350px;margin:auto}.panel{background:#1b293a;border-radius:14px;padding:20px}label{display:block;margin:14px 0 6px;color:#d8e5f3}input,select,button{box-sizing:border-box;width:100%;padding:11px;border-radius:8px;border:1px solid #44576e;background:#101a28;color:white}input[type=checkbox]{width:auto}input[type=range]{padding:0}button{background:#4988da;border:0;font-weight:bold;cursor:pointer;margin-top:12px}button:disabled{opacity:.5;cursor:wait}.hint{color:#b8c7d7;font-size:13px;line-height:1.6}.preview{display:flex;justify-content:center;align-items:center;background:#0c111b;border-radius:12px;padding:12px;min-height:400px}canvas{max-width:100%;max-height:70vh;background:black;box-shadow:0 0 12px #000}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.status{min-height:40px;color:#a9d7ff;line-height:1.5}.file{font-size:13px}.image-list{display:grid;gap:8px;margin-top:10px}.image-item{display:flex;align-items:center;gap:10px;background:#111d2c;border:1px solid #344b62;border-radius:9px;padding:8px}.image-item img{width:48px;height:62px;object-fit:cover;border-radius:5px}.image-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}.image-actions{display:flex;gap:5px}.image-actions button{width:38px;margin:0;padding:7px}.image-actions button:disabled{opacity:.3}@media(max-width:800px){.layout{grid-template-columns:1fr}.preview{min-height:250px}}#shortQuickShift .row{grid-template-columns:repeat(2,minmax(0,1fr))}#shortQuickShift button{font-size:13px}#shortQuickShift select{max-width:100%}
 .image-item video{width:48px;height:62px;object-fit:cover;border-radius:5px}.image-item .duration-input{width:75px;padding:7px;margin:0}.image-actions{align-items:center}.image-item{flex-wrap:wrap;align-items:center}.image-item .image-name{flex:1 1 calc(100% - 75px);min-width:0;max-width:calc(100% - 75px);white-space:nowrap;word-break:normal;overflow:hidden;text-overflow:ellipsis;display:block}.image-item .duration-input{flex:0 0 76px}.image-item select{flex:1 1 160px;min-width:130px;max-width:100%}.image-item .image-actions{flex:0 0 auto;display:flex;gap:5px;flex-wrap:nowrap}.image-item img,.image-item video{flex:0 0 48px}&lt;/style&gt;&lt;script&gt;
 function exportFormat(){return document.getElementById(&#x27;exportFormat&#x27;).value}
 function exportMime(){const f=exportFormat();const types=f===&#x27;mp4&#x27;?[&#x27;video/mp4;codecs=avc1.420034,mp4a.40.2&#x27;,&#x27;video/mp4&#x27;]:[&#x27;video/webm;codecs=vp9,opus&#x27;,&#x27;video/webm;codecs=vp8,opus&#x27;,&#x27;video/webm&#x27;];const m=types.find(t=&gt;MediaRecorder.isTypeSupported(t));if(!m)throw Error(f.toUpperCase()+&#x27; 녹화를 지원하지 않는 브라우저입니다. WebM을 선택하거나 최신 Edge/Chrome을 사용하세요.&#x27;);return m}
 async function exportAudio(url,start=0,length=Infinity,volume=1){const f=exportFormat(),sel=document.getElementById(&#x27;exportFormat&#x27;);sel.disabled=true;let ac;try{ac=new AudioContext();const b=await ac.decodeAudioData(await (await fetch(url)).arrayBuffer());const rate=b.sampleRate,n=Math.min(b.length-Math.floor(start*rate),Math.floor(length*rate)),offset=Math.floor(start*rate),ch=Math.min(2,b.numberOfChannels);if(n&lt;=0)throw Error(&#x27;음원 구간을 확인하세요.&#x27;);const pcm=Array.from({length:ch},(_,c)=&gt;{const a=b.getChannelData(c),out=new Int16Array(n);for(let i=0;i&lt;n;i++){const v=Math.max(-1,Math.min(1,a[offset+i]*volume));out[i]=v&lt;0?v*32768:v*32767}return out});let blob;if(f===&#x27;wav&#x27;){const ab=new ArrayBuffer(44+n*ch*2),d=new DataView(ab);const str=(o,t)=&gt;{for(let i=0;i&lt;t.length;i++)d.setUint8(o+i,t.charCodeAt(i))};str(0,&#x27;RIFF&#x27;);d.setUint32(4,ab.byteLength-8,true);str(8,&#x27;WAVE&#x27;);str(12,&#x27;fmt &#x27;);d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,ch,true);d.setUint32(24,rate,true);d.setUint32(28,rate*ch*2,true);d.setUint16(32,ch*2,true);d.setUint16(34,16,true);str(36,&#x27;data&#x27;);d.setUint32(40,n*ch*2,true);for(let i=0;i&lt;n;i++)for(let c=0;c&lt;ch;c++)d.setInt16(44+(i*ch+c)*2,pcm[c][i],true);blob=new Blob([ab],{type:&#x27;audio/wav&#x27;})}else{if(!window.lamejs)await new Promise((ok,no)=&gt;{const el=document.createElement(&#x27;script&#x27;);el.src=&#x27;https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js&#x27;;el.onload=ok;el.onerror=()=&gt;no(Error(&#x27;MP3 인코더 로드 실패. 인터넷 연결을 확인하세요.&#x27;));document.head.append(el)});const enc=new lamejs.Mp3Encoder(ch,rate,192),parts=[];for(let i=0;i&lt;n;i+=1152){const a=pcm[0].subarray(i,i+1152),v=ch===2?enc.encodeBuffer(a,pcm[1].subarray(i,i+1152)):enc.encodeBuffer(a);if(v.length)parts.push(v)}parts.push(enc.flush());blob=new Blob(parts,{type:&#x27;audio/mpeg&#x27;})}const u=URL.createObjectURL(blob),a=document.createElement(&#x27;a&#x27;);a.href=u;a.download=&#x27;Audio.&#x27;+f;a.click();setTimeout(()=&gt;URL.revokeObjectURL(u),60000);return true}finally{sel.disabled=false;if(ac)await ac.close()}}
-&lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;header&gt;&lt;h1&gt;Daily Mellow · 영상 / 쇼츠 편집기&lt;/h1&gt;&lt;small&gt;이미지 + 음악 · 음악 구간 선택 · 부드러운 줌 · 브라우저에서 WebM 출력&lt;/small&gt;&lt;/header&gt;&lt;div class=&quot;layout&quot;&gt;&lt;section class=&quot;panel&quot;&gt;&lt;label&gt;영상 형식&lt;/label&gt;&lt;select id=&quot;mode&quot;&gt;&lt;option value=&quot;short&quot;&gt;쇼츠 9:16 (1080×1920)&lt;/option&gt;&lt;option value=&quot;wide&quot;&gt;일반 영상 16:9 (1920×1080)&lt;/option&gt;&lt;/select&gt;&lt;label for=&quot;outputQuality&quot;&gt;🎥 영상 출력 화질&lt;/label&gt;&lt;select id=&quot;outputQuality&quot;&gt;&lt;option selected=&quot;&quot; value=&quot;fhd&quot;&gt;고화질 Full HD · 1080p (권장)&lt;/option&gt;&lt;option value=&quot;standard&quot;&gt;일반 화질 · 540p (빠른 출력)&lt;/option&gt;&lt;/select&gt;&lt;p class=&quot;hint&quot;&gt;실제 저장 영상의 해상도를 변경합니다. 고화질은 PC 성능에 따라 렌더링이 느려질 수 있습니다.&lt;/p&gt;&lt;label&gt;이미지 · 영상 클립 추가 (여러 개 가능)&lt;/label&gt;&lt;input accept=&quot;image/*,video/mp4,video/webm,video/quicktime&quot; class=&quot;file&quot; id=&quot;images&quot; multiple=&quot;&quot; title=&quot;이미지와 영상 클립을 함께 선택할 수 있습니다&quot; type=&quot;file&quot;/&gt;&lt;div class=&quot;hint&quot;&gt;이미지와 MP4/WebM 영상 클립을 섞어서 추가하세요. ▲ ▼ 순서 변경, 각 장면의 길이 조정 가능. 영상 원본 소리는 자동 음소거됩니다.&lt;/div&gt;&lt;div class=&quot;image-list&quot; id=&quot;imageList&quot;&gt;&lt;/div&gt;&lt;label&gt;음악 파일 업로드 (MP3 / WAV / M4A 등 브라우저 지원 형식)&lt;/label&gt;&lt;input accept=&quot;audio/*&quot; class=&quot;file&quot; id=&quot;audio&quot; type=&quot;file&quot;/&gt;&lt;div class=&quot;row&quot;&gt;&lt;div&gt;&lt;label&gt;음악 시작 (초)&lt;/label&gt;&lt;input id=&quot;start&quot; min=&quot;0&quot; step=&quot;0.1&quot; type=&quot;number&quot; value=&quot;0&quot;/&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;영상 길이 (초)&lt;/label&gt;&lt;input id=&quot;duration&quot; max=&quot;600&quot; min=&quot;1&quot; step=&quot;1&quot; type=&quot;number&quot; value=&quot;20&quot;/&gt;&lt;/div&gt;&lt;/div&gt;&lt;label&gt;이미지 움직임&lt;/label&gt;&lt;select id=&quot;motion&quot;&gt;&lt;option selected=&quot;&quot; value=&quot;auto&quot;&gt;✨ 자동 추천 (장면마다 다른 효과)&lt;/option&gt;&lt;option value=&quot;zoom&quot;&gt;자연스러운 슬로우 줌 (기존)&lt;/option&gt;&lt;option value=&quot;zoomout&quot;&gt;부드러운 줌 아웃&lt;/option&gt;&lt;option value=&quot;zoompan&quot;&gt;확대하며 좌우 이동&lt;/option&gt;&lt;option value=&quot;pan&quot;&gt;느린 좌우 패닝 (기존)&lt;/option&gt;&lt;option value=&quot;panleft&quot;&gt;오른쪽 → 왼쪽&lt;/option&gt;&lt;option value=&quot;panright&quot;&gt;왼쪽 → 오른쪽&lt;/option&gt;&lt;option value=&quot;panup&quot;&gt;아래 → 위&lt;/option&gt;&lt;option value=&quot;pandown&quot;&gt;위 → 아래&lt;/option&gt;&lt;option value=&quot;diagdown&quot;&gt;왼쪽 위 → 오른쪽 아래&lt;/option&gt;&lt;option value=&quot;diagup&quot;&gt;왼쪽 아래 → 오른쪽 위&lt;/option&gt;&lt;option value=&quot;still&quot;&gt;움직임 없음&lt;/option&gt;&lt;/select&gt;&lt;p class=&quot;hint&quot;&gt;자동 추천은 이미지마다 효과를 다르게 적용합니다. 각 이미지 목록에서 개별 효과를 선택하면 해당 장면만 수동 설정됩니다. 영상 클립은 원본 움직임을 유지합니다.&lt;/p&gt;&lt;label&gt;이미지 전환&lt;/label&gt;&lt;select id=&quot;transition&quot;&gt;&lt;option value=&quot;fade&quot;&gt;부드러운 크로스페이드&lt;/option&gt;&lt;option value=&quot;slide&quot;&gt;슬라이드&lt;/option&gt;&lt;option value=&quot;bw&quot;&gt;흑백 → 컬러&lt;/option&gt;&lt;option value=&quot;mosaic&quot;&gt;격자 모자이크&lt;/option&gt;&lt;option value=&quot;split&quot;&gt;화면 분할&lt;/option&gt;&lt;option value=&quot;cut&quot;&gt;바로 전환&lt;/option&gt;&lt;/select&gt;&lt;section class=&quot;panel&quot; id=&quot;shortSubPanel&quot;&gt;&lt;h2&gt;🎤 쇼츠 자막 생성기 · 한영 자동 싱크&lt;/h2&gt;&lt;p class=&quot;hint&quot;&gt;원곡 기준 가사 타임트랙을 붙여 넣으세요. 형식: 00:15.8 | 가사 | 02 (이미지 번호는 생략 가능). 쇼츠 음악 시작(초)을 기준으로 자막 시간이 자동 변환됩니다.&lt;/p&gt;&lt;textarea id=&quot;ssInput&quot; placeholder=&quot;00:15.8 | 하나둘 불빛이 깨어나 | 02&quot; rows=&quot;7&quot; style=&quot;width:100%;box-sizing:border-box;background:#101d2c;color:white;border:1px solid #52647a;border-radius:8px;padding:10px&quot;&gt;&lt;/textarea&gt;&lt;div class=&quot;row&quot;&gt;&lt;button id=&quot;ssParse&quot; type=&quot;button&quot;&gt;가사 타임트랙 적용&lt;/button&gt;&lt;label class=&quot;file&quot;&gt;TXT 불러오기&lt;input accept=&quot;.txt,text/plain&quot; id=&quot;ssFile&quot; type=&quot;file&quot;/&gt;&lt;/label&gt;&lt;button id=&quot;ssImportMV&quot; type=&quot;button&quot;&gt;🎵 뮤직비디오 가사 가져오기 (선택 구간 자동 추출)&lt;/button&gt;&lt;button id=&quot;ssExportTXT&quot; type=&quot;button&quot;&gt;💾 쇼츠 구간 가사 TXT 저장&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;label&gt;자막 언어&lt;select id=&quot;ssMode&quot;&gt;&lt;option value=&quot;ko&quot;&gt;한국어만&lt;/option&gt;&lt;option value=&quot;both&quot;&gt;한국어 + 영어&lt;/option&gt;&lt;option value=&quot;en&quot;&gt;영어만&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;한국어 글씨체&lt;select id=&quot;ssKoFamily&quot;&gt;&lt;option value=&quot;Arial, sans-serif&quot;&gt;기본 고딕&lt;/option&gt;&lt;option value=&quot;Malgun Gothic, sans-serif&quot;&gt;맑은 고딕&lt;/option&gt;&lt;option value=&quot;Noto Sans KR, sans-serif&quot;&gt;Noto Sans KR&lt;/option&gt;&lt;option value=&quot;NanumGothic, sans-serif&quot;&gt;나눔고딕&lt;/option&gt;&lt;option value=&quot;NanumSquare, sans-serif&quot;&gt;나눔스퀘어&lt;/option&gt;&lt;option value=&quot;BM JUA, sans-serif&quot;&gt;배민 주아&lt;/option&gt;&lt;option value=&quot;BM DOHYEON, sans-serif&quot;&gt;배민 도현&lt;/option&gt;&lt;option value=&quot;Black Han Sans, sans-serif&quot;&gt;검은고딕&lt;/option&gt;&lt;option value=&quot;Batang, serif&quot;&gt;바탕&lt;/option&gt;&lt;option value=&quot;Gungsuh, serif&quot;&gt;궁서&lt;/option&gt;&lt;option value=&quot;NanumMyeongjo, serif&quot;&gt;나눔명조&lt;/option&gt;&lt;option value=&quot;Nanum Pen Script, cursive&quot;&gt;나눔손글씨 펜&lt;/option&gt;&lt;option value=&quot;Nanum Brush Script, cursive&quot;&gt;나눔손글씨 붓&lt;/option&gt;&lt;option value=&quot;Georgia, serif&quot;&gt;Georgia&lt;/option&gt;&lt;option value=&quot;Impact, sans-serif&quot;&gt;Impact&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;영어 글씨체&lt;select id=&quot;ssEnFamily&quot;&gt;&lt;option value=&quot;Arial, sans-serif&quot;&gt;기본 고딕&lt;/option&gt;&lt;option value=&quot;Malgun Gothic, sans-serif&quot;&gt;맑은 고딕&lt;/option&gt;&lt;option value=&quot;Noto Sans KR, sans-serif&quot;&gt;Noto Sans KR&lt;/option&gt;&lt;option value=&quot;NanumGothic, sans-serif&quot;&gt;나눔고딕&lt;/option&gt;&lt;option value=&quot;NanumSquare, sans-serif&quot;&gt;나눔스퀘어&lt;/option&gt;&lt;option value=&quot;BM JUA, sans-serif&quot;&gt;배민 주아&lt;/option&gt;&lt;option value=&quot;BM DOHYEON, sans-serif&quot;&gt;배민 도현&lt;/option&gt;&lt;option value=&quot;Black Han Sans, sans-serif&quot;&gt;검은고딕&lt;/option&gt;&lt;option value=&quot;Batang, serif&quot;&gt;바탕&lt;/option&gt;&lt;option value=&quot;Gungsuh, serif&quot;&gt;궁서&lt;/option&gt;&lt;option value=&quot;NanumMyeongjo, serif&quot;&gt;나눔명조&lt;/option&gt;&lt;option value=&quot;Nanum Pen Script, cursive&quot;&gt;나눔손글씨 펜&lt;/option&gt;&lt;option value=&quot;Nanum Brush Script, cursive&quot;&gt;나눔손글씨 붓&lt;/option&gt;&lt;option value=&quot;Georgia, serif&quot;&gt;Georgia&lt;/option&gt;&lt;option value=&quot;Impact, sans-serif&quot;&gt;Impact&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;글자 크기&lt;input id=&quot;ssFont&quot; max=&quot;70&quot; min=&quot;12&quot; style=&quot;width:75px&quot; type=&quot;number&quot; value=&quot;30&quot;/&gt;&lt;/label&gt;&lt;label&gt;영어 크기(%)&lt;input id=&quot;ssEnScale&quot; max=&quot;100&quot; min=&quot;35&quot; style=&quot;width:75px&quot; type=&quot;number&quot; value=&quot;65&quot;/&gt;&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;label&gt;글씨 색&lt;input id=&quot;ssColor&quot; type=&quot;color&quot; value=&quot;#ffffff&quot;/&gt;&lt;/label&gt;&lt;label&gt;영어 색&lt;input id=&quot;ssEnColor&quot; type=&quot;color&quot; value=&quot;#e0e8f5&quot;/&gt;&lt;/label&gt;&lt;label&gt;세로 위치(%)&lt;input id=&quot;ssY&quot; max=&quot;92&quot; min=&quot;10&quot; style=&quot;width:75px&quot; type=&quot;number&quot; value=&quot;76&quot;/&gt;&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;button id=&quot;ssTranslate&quot; type=&quot;button&quot;&gt;🌐 한국어 → 영어 자동번역&lt;/button&gt;&lt;button id=&quot;ssSave&quot; type=&quot;button&quot;&gt;💾 자막 JSON 저장&lt;/button&gt;&lt;label class=&quot;file&quot;&gt;JSON 불러오기&lt;input accept=&quot;.json&quot; id=&quot;ssLoad&quot; type=&quot;file&quot;/&gt;&lt;/label&gt;&lt;/div&gt;&lt;p class=&quot;hint&quot;&gt;영어 번역은 인터넷 연결 및 외부 무료 번역 서비스에 따라 실패할 수 있습니다. 영어 문구는 아래에서 직접 수정할 수 있습니다. 한국어 시작 시간을 수정하면 영어도 같은 시간에 이동합니다.&lt;/p&gt;&lt;div class=&quot;hint&quot; id=&quot;ssStatus&quot;&gt;가사를 입력하고 타임트랙 적용을 눌러주세요.&lt;/div&gt;&lt;div id=&quot;ssRows&quot; style=&quot;max-height:300px;overflow:auto&quot;&gt;&lt;/div&gt;&lt;/section&gt;&lt;style&gt;
+&lt;/script&gt;&lt;/head&gt;&lt;body&gt;&lt;header&gt;&lt;h1&gt;영상 편집기&lt;/h1&gt;&lt;small&gt;이미지 + 음악 · 음악 구간 선택 · 부드러운 줌 · 브라우저에서 WebM 출력&lt;/small&gt;&lt;/header&gt;&lt;div class=&quot;layout&quot;&gt;&lt;section class=&quot;panel&quot;&gt;&lt;label&gt;영상 형식&lt;/label&gt;&lt;select id=&quot;mode&quot;&gt;&lt;option value=&quot;short&quot;&gt;쇼츠 9:16 (1080×1920)&lt;/option&gt;&lt;option value=&quot;wide&quot;&gt;일반 영상 16:9 (1920×1080)&lt;/option&gt;&lt;/select&gt;&lt;label for=&quot;outputQuality&quot;&gt;🎥 영상 출력 화질&lt;/label&gt;&lt;select id=&quot;outputQuality&quot;&gt;&lt;option selected=&quot;&quot; value=&quot;fhd&quot;&gt;고화질 Full HD · 1080p (권장)&lt;/option&gt;&lt;option value=&quot;standard&quot;&gt;일반 화질 · 540p (빠른 출력)&lt;/option&gt;&lt;/select&gt;&lt;p class=&quot;hint&quot;&gt;실제 저장 영상의 해상도를 변경합니다. 고화질은 PC 성능에 따라 렌더링이 느려질 수 있습니다.&lt;/p&gt;&lt;label&gt;이미지 · 영상 클립 추가 (여러 개 가능)&lt;/label&gt;&lt;input accept=&quot;image/*,video/mp4,video/webm,video/quicktime&quot; class=&quot;file&quot; id=&quot;images&quot; multiple=&quot;&quot; title=&quot;이미지와 영상 클립을 함께 선택할 수 있습니다&quot; type=&quot;file&quot;/&gt;&lt;div class=&quot;hint&quot;&gt;이미지와 MP4/WebM 영상 클립을 섞어서 추가하세요. ▲ ▼ 순서 변경, 각 장면의 길이 조정 가능. 영상 원본 소리는 자동 음소거됩니다.&lt;/div&gt;&lt;div class=&quot;image-list&quot; id=&quot;imageList&quot;&gt;&lt;/div&gt;&lt;label&gt;음악 파일 업로드 (MP3 / WAV / M4A 등 브라우저 지원 형식)&lt;/label&gt;&lt;input accept=&quot;audio/*&quot; class=&quot;file&quot; id=&quot;audio&quot; type=&quot;file&quot;/&gt;&lt;div class=&quot;row&quot;&gt;&lt;div&gt;&lt;label&gt;음악 시작 (초)&lt;/label&gt;&lt;input id=&quot;start&quot; min=&quot;0&quot; step=&quot;0.1&quot; type=&quot;number&quot; value=&quot;0&quot;/&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;영상 길이 (초)&lt;/label&gt;&lt;input id=&quot;duration&quot; max=&quot;600&quot; min=&quot;1&quot; step=&quot;1&quot; type=&quot;number&quot; value=&quot;20&quot;/&gt;&lt;/div&gt;&lt;/div&gt;&lt;label&gt;이미지 움직임&lt;/label&gt;&lt;select id=&quot;motion&quot;&gt;&lt;option selected=&quot;&quot; value=&quot;auto&quot;&gt;✨ 자동 추천 (장면마다 다른 효과)&lt;/option&gt;&lt;option value=&quot;zoom&quot;&gt;자연스러운 슬로우 줌 (기존)&lt;/option&gt;&lt;option value=&quot;zoomout&quot;&gt;부드러운 줌 아웃&lt;/option&gt;&lt;option value=&quot;zoompan&quot;&gt;확대하며 좌우 이동&lt;/option&gt;&lt;option value=&quot;pan&quot;&gt;느린 좌우 패닝 (기존)&lt;/option&gt;&lt;option value=&quot;panleft&quot;&gt;오른쪽 → 왼쪽&lt;/option&gt;&lt;option value=&quot;panright&quot;&gt;왼쪽 → 오른쪽&lt;/option&gt;&lt;option value=&quot;panup&quot;&gt;아래 → 위&lt;/option&gt;&lt;option value=&quot;pandown&quot;&gt;위 → 아래&lt;/option&gt;&lt;option value=&quot;diagdown&quot;&gt;왼쪽 위 → 오른쪽 아래&lt;/option&gt;&lt;option value=&quot;diagup&quot;&gt;왼쪽 아래 → 오른쪽 위&lt;/option&gt;&lt;option value=&quot;still&quot;&gt;움직임 없음&lt;/option&gt;&lt;/select&gt;&lt;p class=&quot;hint&quot;&gt;자동 추천은 이미지마다 효과를 다르게 적용합니다. 각 이미지 목록에서 개별 효과를 선택하면 해당 장면만 수동 설정됩니다. 영상 클립은 원본 움직임을 유지합니다.&lt;/p&gt;&lt;label&gt;이미지 전환&lt;/label&gt;&lt;select id=&quot;transition&quot;&gt;&lt;option value=&quot;fade&quot;&gt;부드러운 크로스페이드&lt;/option&gt;&lt;option value=&quot;slide&quot;&gt;슬라이드&lt;/option&gt;&lt;option value=&quot;bw&quot;&gt;흑백 → 컬러&lt;/option&gt;&lt;option value=&quot;mosaic&quot;&gt;격자 모자이크&lt;/option&gt;&lt;option value=&quot;split&quot;&gt;화면 분할&lt;/option&gt;&lt;option value=&quot;cut&quot;&gt;바로 전환&lt;/option&gt;&lt;/select&gt;&lt;section class=&quot;panel&quot; id=&quot;shortSubPanel&quot;&gt;&lt;h2&gt;🎤 쇼츠 자막 생성기 · 한영 자동 싱크&lt;/h2&gt;&lt;p class=&quot;hint&quot;&gt;원곡 기준 가사 타임트랙을 붙여 넣으세요. 형식: 00:15.8 | 가사 | 02 (이미지 번호는 생략 가능). 쇼츠 음악 시작(초)을 기준으로 자막 시간이 자동 변환됩니다.&lt;/p&gt;&lt;textarea id=&quot;ssInput&quot; placeholder=&quot;00:15.8 | 하나둘 불빛이 깨어나 | 02&quot; rows=&quot;7&quot; style=&quot;width:100%;box-sizing:border-box;background:#101d2c;color:white;border:1px solid #52647a;border-radius:8px;padding:10px&quot;&gt;&lt;/textarea&gt;&lt;div class=&quot;row&quot;&gt;&lt;button id=&quot;ssParse&quot; type=&quot;button&quot;&gt;가사 타임트랙 적용&lt;/button&gt;&lt;label class=&quot;file&quot;&gt;TXT 불러오기&lt;input accept=&quot;.txt,text/plain&quot; id=&quot;ssFile&quot; type=&quot;file&quot;/&gt;&lt;/label&gt;&lt;button id=&quot;ssImportMV&quot; type=&quot;button&quot;&gt;🎵 뮤직비디오 가사 가져오기 (선택 구간 자동 추출)&lt;/button&gt;&lt;button id=&quot;ssExportTXT&quot; type=&quot;button&quot;&gt;💾 쇼츠 구간 가사 TXT 저장&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;label&gt;자막 언어&lt;select id=&quot;ssMode&quot;&gt;&lt;option value=&quot;ko&quot;&gt;한국어만&lt;/option&gt;&lt;option value=&quot;both&quot;&gt;한국어 + 영어&lt;/option&gt;&lt;option value=&quot;en&quot;&gt;영어만&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;한국어 글씨체&lt;select id=&quot;ssKoFamily&quot;&gt;&lt;option value=&quot;Arial, sans-serif&quot;&gt;기본 고딕&lt;/option&gt;&lt;option value=&quot;Malgun Gothic, sans-serif&quot;&gt;맑은 고딕&lt;/option&gt;&lt;option value=&quot;Noto Sans KR, sans-serif&quot;&gt;Noto Sans KR&lt;/option&gt;&lt;option value=&quot;NanumGothic, sans-serif&quot;&gt;나눔고딕&lt;/option&gt;&lt;option value=&quot;NanumSquare, sans-serif&quot;&gt;나눔스퀘어&lt;/option&gt;&lt;option value=&quot;BM JUA, sans-serif&quot;&gt;배민 주아&lt;/option&gt;&lt;option value=&quot;BM DOHYEON, sans-serif&quot;&gt;배민 도현&lt;/option&gt;&lt;option value=&quot;Black Han Sans, sans-serif&quot;&gt;검은고딕&lt;/option&gt;&lt;option value=&quot;Batang, serif&quot;&gt;바탕&lt;/option&gt;&lt;option value=&quot;Gungsuh, serif&quot;&gt;궁서&lt;/option&gt;&lt;option value=&quot;NanumMyeongjo, serif&quot;&gt;나눔명조&lt;/option&gt;&lt;option value=&quot;Nanum Pen Script, cursive&quot;&gt;나눔손글씨 펜&lt;/option&gt;&lt;option value=&quot;Nanum Brush Script, cursive&quot;&gt;나눔손글씨 붓&lt;/option&gt;&lt;option value=&quot;Georgia, serif&quot;&gt;Georgia&lt;/option&gt;&lt;option value=&quot;Impact, sans-serif&quot;&gt;Impact&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;영어 글씨체&lt;select id=&quot;ssEnFamily&quot;&gt;&lt;option value=&quot;Arial, sans-serif&quot;&gt;기본 고딕&lt;/option&gt;&lt;option value=&quot;Malgun Gothic, sans-serif&quot;&gt;맑은 고딕&lt;/option&gt;&lt;option value=&quot;Noto Sans KR, sans-serif&quot;&gt;Noto Sans KR&lt;/option&gt;&lt;option value=&quot;NanumGothic, sans-serif&quot;&gt;나눔고딕&lt;/option&gt;&lt;option value=&quot;NanumSquare, sans-serif&quot;&gt;나눔스퀘어&lt;/option&gt;&lt;option value=&quot;BM JUA, sans-serif&quot;&gt;배민 주아&lt;/option&gt;&lt;option value=&quot;BM DOHYEON, sans-serif&quot;&gt;배민 도현&lt;/option&gt;&lt;option value=&quot;Black Han Sans, sans-serif&quot;&gt;검은고딕&lt;/option&gt;&lt;option value=&quot;Batang, serif&quot;&gt;바탕&lt;/option&gt;&lt;option value=&quot;Gungsuh, serif&quot;&gt;궁서&lt;/option&gt;&lt;option value=&quot;NanumMyeongjo, serif&quot;&gt;나눔명조&lt;/option&gt;&lt;option value=&quot;Nanum Pen Script, cursive&quot;&gt;나눔손글씨 펜&lt;/option&gt;&lt;option value=&quot;Nanum Brush Script, cursive&quot;&gt;나눔손글씨 붓&lt;/option&gt;&lt;option value=&quot;Georgia, serif&quot;&gt;Georgia&lt;/option&gt;&lt;option value=&quot;Impact, sans-serif&quot;&gt;Impact&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;label&gt;글자 크기&lt;input id=&quot;ssFont&quot; max=&quot;70&quot; min=&quot;12&quot; style=&quot;width:75px&quot; type=&quot;number&quot; value=&quot;30&quot;/&gt;&lt;/label&gt;&lt;label&gt;영어 크기(%)&lt;input id=&quot;ssEnScale&quot; max=&quot;100&quot; min=&quot;35&quot; style=&quot;width:75px&quot; type=&quot;number&quot; value=&quot;65&quot;/&gt;&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;label&gt;글씨 색&lt;input id=&quot;ssColor&quot; type=&quot;color&quot; value=&quot;#ffffff&quot;/&gt;&lt;/label&gt;&lt;label&gt;영어 색&lt;input id=&quot;ssEnColor&quot; type=&quot;color&quot; value=&quot;#e0e8f5&quot;/&gt;&lt;/label&gt;&lt;label&gt;세로 위치(%)&lt;input id=&quot;ssY&quot; max=&quot;92&quot; min=&quot;10&quot; style=&quot;width:75px&quot; type=&quot;number&quot; value=&quot;76&quot;/&gt;&lt;/label&gt;&lt;/div&gt;&lt;div class=&quot;row&quot;&gt;&lt;button id=&quot;ssTranslate&quot; type=&quot;button&quot;&gt;🌐 한국어 → 영어 자동번역&lt;/button&gt;&lt;button id=&quot;ssSave&quot; type=&quot;button&quot;&gt;💾 자막 JSON 저장&lt;/button&gt;&lt;label class=&quot;file&quot;&gt;JSON 불러오기&lt;input accept=&quot;.json&quot; id=&quot;ssLoad&quot; type=&quot;file&quot;/&gt;&lt;/label&gt;&lt;/div&gt;&lt;p class=&quot;hint&quot;&gt;영어 번역은 인터넷 연결 및 외부 무료 번역 서비스에 따라 실패할 수 있습니다. 영어 문구는 아래에서 직접 수정할 수 있습니다. 한국어 시작 시간을 수정하면 영어도 같은 시간에 이동합니다.&lt;/p&gt;&lt;div class=&quot;hint&quot; id=&quot;ssStatus&quot;&gt;가사를 입력하고 타임트랙 적용을 눌러주세요.&lt;/div&gt;&lt;div id=&quot;ssRows&quot; style=&quot;max-height:300px;overflow:auto&quot;&gt;&lt;/div&gt;&lt;/section&gt;&lt;style&gt;
 #fxPanel{margin:15px 0;padding:16px;border:1px solid #b08b4c;border-radius:12px;background:#1a2938;color:#eef4ff}#fxPanel h2{font-size:17px;margin:0 0 10px}#fxPanel label{display:block;margin:9px 0 4px;font-size:13px}#fxPanel select,#fxPanel input[type=number],#fxPanel button{background:#263b51;color:white;border:1px solid #61758c;border-radius:7px;padding:8px;max-width:100%;box-sizing:border-box}#fxPanel button{cursor:pointer;margin:6px 5px 0 0}#fxPanel input[type=range]{width:100%}#fxPanel .fxgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#fxPanel .fxhint{font-size:12px;color:#b7c7da;line-height:1.5}#fxPanel #fxRegion{width:100%;aspect-ratio:16/9;background:#0a101b;touch-action:none;cursor:crosshair;border:1px dashed #72839a;object-fit:contain}
 &lt;/style&gt;
 &lt;section id=&quot;fxPanel&quot;&gt;&lt;h2&gt;✨ 장면별 자연 효과 · 부분 움직임&lt;/h2&gt;&lt;div class=&quot;fxgrid&quot;&gt;&lt;div&gt;&lt;label&gt;설정할 장면&lt;/label&gt;&lt;select id=&quot;fxScene&quot;&gt;&lt;/select&gt;&lt;/div&gt;&lt;div&gt;&lt;label&gt;효과 종류&lt;/label&gt;&lt;select id=&quot;fxType&quot;&gt;&lt;option value=&quot;none&quot;&gt;없음&lt;/option&gt;&lt;option value=&quot;rain&quot;&gt;🌧 비&lt;/option&gt;&lt;option value=&quot;snow&quot;&gt;❄ 눈&lt;/option&gt;&lt;option value=&quot;petals&quot;&gt;🌸 꽃잎 날리기&lt;/option&gt;&lt;option value=&quot;leaves&quot;&gt;🍂 낙엽 날리기&lt;/option&gt;&lt;option value=&quot;fog&quot;&gt;🌫 안개&lt;/option&gt;&lt;option value=&quot;light&quot;&gt;☀ 빛&lt;/option&gt;&lt;option value=&quot;hair&quot;&gt;💨 머리카락 끝부분 미세 변형 (2D)&lt;/option&gt;&lt;option value=&quot;hair25&quot;&gt;🌬 머리카락 입체감 흔들림 (2.5D)&lt;/option&gt;&lt;option value=&quot;cloth&quot;&gt;👗 옷자락 끝부분 미세 변형 (2D)&lt;/option&gt;&lt;option value=&quot;cloth25&quot;&gt;🧣 옷자락 입체감 펄럭임 (2.5D)&lt;/option&gt;&lt;option value=&quot;fireflies&quot;&gt;✨ 반딧불&lt;/option&gt;&lt;option value=&quot;dust&quot;&gt;🌬 먼지&lt;/option&gt;&lt;option value=&quot;stars&quot;&gt;🌟 별빛&lt;/option&gt;&lt;option value=&quot;sparkle&quot;&gt;💎 반짝임&lt;/option&gt;&lt;option value=&quot;bokeh&quot;&gt;🟡 보케&lt;/option&gt;&lt;option value=&quot;bubbles&quot;&gt;🫧 비눗방울&lt;/option&gt;&lt;option value=&quot;ripple&quot;&gt;💧 물결 파문&lt;/option&gt;&lt;option value=&quot;lightning&quot;&gt;⚡ 번개&lt;/option&gt;&lt;option value=&quot;rays&quot;&gt;🌤 햇살 광선&lt;/option&gt;&lt;option value=&quot;confetti&quot;&gt;🎊 색종이&lt;/option&gt;&lt;option value=&quot;ash&quot;&gt;🔥 불씨&lt;/option&gt;&lt;option value=&quot;hearts&quot;&gt;💕 하트&lt;/option&gt;&lt;option value=&quot;butterflies&quot;&gt;🦋 나비&lt;/option&gt;&lt;option value=&quot;flare&quot;&gt;🔆 렌즈 플레어&lt;/option&gt;&lt;option value=&quot;grain&quot;&gt;🎞 필름 그레인&lt;/option&gt;&lt;option value=&quot;vignette&quot;&gt;🌑 비네팅&lt;/option&gt;&lt;option value=&quot;wind&quot;&gt;💨 바람 결&lt;/option&gt;&lt;option value=&quot;clouds&quot;&gt;☁️ 구름 그림자&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;&lt;/div&gt;&lt;label&gt;효과 강도 &lt;output id=&quot;fxStrengthLabel&quot;&gt;50%&lt;/output&gt;&lt;/label&gt;&lt;input id=&quot;fxStrength&quot; max=&quot;100&quot; min=&quot;0&quot; type=&quot;range&quot; value=&quot;50&quot;/&gt;&lt;label&gt;효과 적용 영역 (아래 미니 화면에서 드래그 · 전체 영역 기본)&lt;/label&gt;&lt;canvas height=&quot;360&quot; id=&quot;fxRegion&quot; width=&quot;640&quot;&gt;&lt;/canvas&gt;&lt;div style=&quot;padding:10px;border:1px solid #50647b;border-radius:9px;margin:10px 0&quot;&gt;&lt;strong&gt;🎛 효과 세부 설정&lt;/strong&gt;&lt;div class=&quot;fxgrid&quot;&gt;&lt;label&gt;속도 &lt;input id=&quot;fxSpeed&quot; max=&quot;300&quot; min=&quot;10&quot; type=&quot;range&quot; value=&quot;100&quot;/&gt;&lt;/label&gt;&lt;label&gt;밀도 &lt;input id=&quot;fxDensity&quot; max=&quot;300&quot; min=&quot;10&quot; type=&quot;range&quot; value=&quot;100&quot;/&gt;&lt;/label&gt;&lt;label&gt;투명도 &lt;input id=&quot;fxOpacity&quot; max=&quot;100&quot; min=&quot;10&quot; type=&quot;range&quot; value=&quot;80&quot;/&gt;&lt;/label&gt;&lt;label&gt;방향 &lt;select id=&quot;fxDirection&quot;&gt;&lt;option value=&quot;down&quot;&gt;아래&lt;/option&gt;&lt;option value=&quot;up&quot;&gt;위&lt;/option&gt;&lt;option value=&quot;left&quot;&gt;왼쪽&lt;/option&gt;&lt;option value=&quot;right&quot;&gt;오른쪽&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;/div&gt;&lt;/div&gt;&lt;div&gt;&lt;button id=&quot;fxFull&quot; type=&quot;button&quot;&gt;전체 영역&lt;/button&gt;&lt;button id=&quot;fxAdd&quot; type=&quot;button&quot;&gt;+ 현재 장면에 효과 추가&lt;/button&gt;&lt;button id=&quot;fxTest&quot; type=&quot;button&quot;&gt;▶ 효과 5초 미리보기&lt;/button&gt;&lt;button id=&quot;fxClear&quot; type=&quot;button&quot;&gt;현재 장면 효과 삭제&lt;/button&gt;&lt;/div&gt;&lt;div class=&quot;fxhint&quot; id=&quot;fxList&quot;&gt;&lt;/div&gt;&lt;div&gt;&lt;button id=&quot;fxSave&quot; type=&quot;button&quot;&gt;💾 효과 설정 JSON 저장&lt;/button&gt;&lt;label style=&quot;display:inline-block&quot;&gt;📂 효과 설정 JSON 불러오기 &lt;input accept=&quot;.json&quot; id=&quot;fxLoad&quot; style=&quot;max-width:190px&quot; type=&quot;file&quot;/&gt;&lt;/label&gt;&lt;/div&gt;&lt;p class=&quot;fxhint&quot;&gt;머리카락·옷자락은 2D 또는 2.5D를 선택할 수 있습니다. 2.5D는 선택 영역에 깊이감 있는 흔들림을 흉내 내는 방식이며 실제 3D는 아닙니다. 선택한 영역 안의 픽셀만 변형합니다. 전체 화면을 좌우로 이동시키지 않습니다. 머리 끝·옷자락만 좁게 선택하고 얼굴은 제외하세요. 단일 이미지의 자연스러운 펄럭임은 AI 영상 변환 또는 분리된 투명 레이어가 필요합니다.&lt;/p&gt;&lt;/section&gt;&lt;label&gt;음악 음량&lt;/label&gt;&lt;input id=&quot;volume&quot; max=&quot;1&quot; min=&quot;0&quot; step=&quot;0.05&quot; type=&quot;range&quot; value=&quot;0.9&quot;/&gt;&lt;label style=&quot;display:block;margin:8px 0&quot;&gt;저장 형식 &lt;select id=&quot;exportFormat&quot;&gt;&lt;option value=&quot;mp4&quot;&gt;MP4&lt;/option&gt;&lt;option value=&quot;webm&quot;&gt;WebM&lt;/option&gt;&lt;option value=&quot;mp3&quot;&gt;MP3 (음원만)&lt;/option&gt;&lt;option value=&quot;wav&quot;&gt;WAV (음원만)&lt;/option&gt;&lt;/select&gt;&lt;/label&gt;&lt;button id=&quot;exportBtn&quot;&gt;● 영상 만들기 (WebM)&lt;/button&gt;&lt;div class=&quot;status&quot; id=&quot;status&quot;&gt;&lt;/div&gt;&lt;p class=&quot;hint&quot;&gt;※ 쇼츠 이미지에 이미 브랜드 글씨가 들어 있다면 그대로 사용하세요. 이미지가 여러 장이면 영상 길이에 맞춰 자동 배치합니다.&lt;br/&gt;※ 영상은 브라우저에서 WebM으로 저장됩니다. MP4가 필요하면 CapCut에서 불러와 MP4로 내보내세요.&lt;br/&gt;※ 브라우저 탭을 유지하고 녹화 중 다른 무거운 작업은 피해주세요. Chrome/Edge 권장.&lt;/p&gt;&lt;/section&gt;&lt;section class=&quot;panel&quot;&gt;&lt;div class=&quot;preview&quot;&gt;&lt;canvas height=&quot;960&quot; id=&quot;canvas&quot; width=&quot;540&quot;&gt;&lt;/canvas&gt;&lt;/div&gt;&lt;div id=&quot;shortSeekBox&quot; style=&quot;margin-top:12px;padding:12px;border:1px solid #536d8b;border-radius:10px;background:#16283c&quot;&gt;&lt;div style=&quot;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700&quot;&gt;&lt;span&gt;쇼츠 시간: &lt;span id=&quot;shortTimeReadout&quot;&gt;00:00.0 / 00:20.0&lt;/span&gt;&lt;/span&gt;&lt;span&gt;원곡 시간: &lt;span id=&quot;originalTimeReadout&quot;&gt;00:00.0&lt;/span&gt;&lt;/span&gt;&lt;/div&gt;&lt;input aria-label=&quot;쇼츠 미리보기 재생 위치&quot; id=&quot;shortSeek&quot; max=&quot;20&quot; min=&quot;0&quot; step=&quot;0.1&quot; style=&quot;width:100%;margin:12px 0 4px;cursor:pointer;accent-color:#f2bc58&quot; type=&quot;range&quot; value=&quot;0&quot;/&gt;&lt;div class=&quot;hint&quot;&gt;시간바를 드래그하면 해당 시점의 이미지와 자막을 확인할 수 있어요. 재생 중에도 이동할 수 있습니다.&lt;/div&gt;&lt;/div&gt;&lt;div class=&quot;row&quot; style=&quot;margin-top:12px&quot;&gt;&lt;button id=&quot;previewBtn&quot;&gt;▶ 미리보기 재생&lt;/button&gt;&lt;button id=&quot;stopBtn&quot; style=&quot;background:#5d6c7d&quot;&gt;■ 중지&lt;/button&gt;&lt;/div&gt;
@@ -359,7 +359,7 @@ setTimeout(update,0);
 })();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
 " title="쇼츠 · 일반 영상"></iframe><iframe allow="clipboard-read; clipboard-write" class="toolframe" id="tool1" loading="eager" srcdoc="&lt;!DOCTYPE html&gt;
 
-&lt;html lang=&quot;ko&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;/&gt;&lt;meta content=&quot;width=device-width,initial-scale=1&quot; name=&quot;viewport&quot;/&gt;&lt;title&gt;흥대로 | 공용 뮤직비디오 편집기&lt;/title&gt;&lt;style&gt;
+&lt;html lang=&quot;ko&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;/&gt;&lt;meta content=&quot;width=device-width,initial-scale=1&quot; name=&quot;viewport&quot;/&gt;&lt;title&gt;뮤직비디오 편집기&lt;/title&gt;&lt;style&gt;
 :root{font-family:&#x27;Malgun Gothic&#x27;,system-ui,sans-serif;color:#edf0f6;background:#11151d}*{box-sizing:border-box}body{margin:0}header{padding:22px max(18px,calc((100vw - 1120px)/2));background:#1b2330;border-bottom:1px solid #334155}h1{margin:0;font-size:24px}header p{color:#acb9ca;margin:8px 0 0}.wrap{max-width:1120px;margin:22px auto;padding:0 16px}.panel{background:#1c2532;border:1px solid #344254;border-radius:14px;padding:17px;margin-bottom:16px}h2{font-size:17px;margin:0 0 12px}.inputs{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.file{display:inline-block;background:#273448;border:1px solid #53657a;padding:12px 14px;border-radius:10px;cursor:pointer}.file input{display:none}button,select,input[type=text],input[type=number]{background:#263549;color:white;border:1px solid #56677e;border-radius:8px;padding:10px;font:inherit}button{cursor:pointer}button.primary{background:#d9a335;color:#171717;border:0;font-weight:700}button:disabled{opacity:.45;cursor:not-allowed}.small{font-size:13px;color:#aebbd0}.good{color:#8fe3ae}.warn{color:#ffcf88}canvas{width:100%;aspect-ratio:16/9;background:#050505;border-radius:10px;display:block}audio{width:100%;margin-top:12px}.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}input[type=range]{flex:1;min-width:180px}#clock{font-variant-numeric:tabular-nums}.tablewrap{max-height:420px;overflow:auto;border-radius:8px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px;border-bottom:1px solid #3a4859;text-align:left}th{position:sticky;top:0;background:#263549}td input{width:110px;padding:7px!important}td select{max-width:165px;padding:7px}tr.active{background:#374b59}.foot{color:#aebbd0;font-size:12px;line-height:1.65}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.status{padding:10px;background:#121c28;border-radius:8px;min-height:40px;white-space:pre-wrap}a{color:#ffe0a2}label.checkbox{display:flex;gap:7px;align-items:center}
 .image-pick-preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:9px;margin:12px 0}
 .image-pick-preview .scene-card img{height:80px}
@@ -380,7 +380,7 @@ function exportFormat(){return document.getElementById(&#x27;exportFormat&#x27;)
 function exportMime(){const f=exportFormat();const types=f===&#x27;mp4&#x27;?[&#x27;video/mp4;codecs=avc1.420034,mp4a.40.2&#x27;,&#x27;video/mp4&#x27;]:[&#x27;video/webm;codecs=vp9,opus&#x27;,&#x27;video/webm;codecs=vp8,opus&#x27;,&#x27;video/webm&#x27;];const m=types.find(t=&gt;MediaRecorder.isTypeSupported(t));if(!m)throw Error(f.toUpperCase()+&#x27; 녹화를 지원하지 않는 브라우저입니다. WebM을 선택하거나 최신 Edge/Chrome을 사용하세요.&#x27;);return m}
 async function exportAudio(url,start=0,length=Infinity,volume=1){const f=exportFormat(),sel=document.getElementById(&#x27;exportFormat&#x27;);sel.disabled=true;let ac;try{ac=new AudioContext();const b=await ac.decodeAudioData(await (await fetch(url)).arrayBuffer());const rate=b.sampleRate,n=Math.min(b.length-Math.floor(start*rate),Math.floor(length*rate)),offset=Math.floor(start*rate),ch=Math.min(2,b.numberOfChannels);if(n&lt;=0)throw Error(&#x27;음원 구간을 확인하세요.&#x27;);const pcm=Array.from({length:ch},(_,c)=&gt;{const a=b.getChannelData(c),out=new Int16Array(n);for(let i=0;i&lt;n;i++){const v=Math.max(-1,Math.min(1,a[offset+i]*volume));out[i]=v&lt;0?v*32768:v*32767}return out});let blob;if(f===&#x27;wav&#x27;){const ab=new ArrayBuffer(44+n*ch*2),d=new DataView(ab);const str=(o,t)=&gt;{for(let i=0;i&lt;t.length;i++)d.setUint8(o+i,t.charCodeAt(i))};str(0,&#x27;RIFF&#x27;);d.setUint32(4,ab.byteLength-8,true);str(8,&#x27;WAVE&#x27;);str(12,&#x27;fmt &#x27;);d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,ch,true);d.setUint32(24,rate,true);d.setUint32(28,rate*ch*2,true);d.setUint16(32,ch*2,true);d.setUint16(34,16,true);str(36,&#x27;data&#x27;);d.setUint32(40,n*ch*2,true);for(let i=0;i&lt;n;i++)for(let c=0;c&lt;ch;c++)d.setInt16(44+(i*ch+c)*2,pcm[c][i],true);blob=new Blob([ab],{type:&#x27;audio/wav&#x27;})}else{if(!window.lamejs)await new Promise((ok,no)=&gt;{const el=document.createElement(&#x27;script&#x27;);el.src=&#x27;https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js&#x27;;el.onload=ok;el.onerror=()=&gt;no(Error(&#x27;MP3 인코더 로드 실패. 인터넷 연결을 확인하세요.&#x27;));document.head.append(el)});const enc=new lamejs.Mp3Encoder(ch,rate,192),parts=[];for(let i=0;i&lt;n;i+=1152){const a=pcm[0].subarray(i,i+1152),v=ch===2?enc.encodeBuffer(a,pcm[1].subarray(i,i+1152)):enc.encodeBuffer(a);if(v.length)parts.push(v)}parts.push(enc.flush());blob=new Blob(parts,{type:&#x27;audio/mpeg&#x27;})}const u=URL.createObjectURL(blob),a=document.createElement(&#x27;a&#x27;);a.href=u;a.download=&#x27;Audio.&#x27;+f;a.click();setTimeout(()=&gt;URL.revokeObjectURL(u),60000);return true}finally{sel.disabled=false;if(ac)await ac.close()}}
 &lt;/script&gt;&lt;/head&gt;&lt;body&gt;
-&lt;header&gt;&lt;h1&gt;🎬 흥대로 · 공용 뮤직비디오 편집기&lt;/h1&gt;&lt;p&gt;모든 곡 공통 · 음원 + 이미지 12~16장 + 곡별 TXT 타임트랙 · 설치 불필요&lt;/p&gt;&lt;/header&gt;
+&lt;header&gt;&lt;h1&gt;🎬 뮤직비디오 편집기&lt;/h1&gt;&lt;p&gt;모든 곡 공통 · 음원 + 이미지 12~16장 + 곡별 TXT 타임트랙 · 설치 불필요&lt;/p&gt;&lt;/header&gt;
 &lt;main class=&quot;wrap&quot;&gt;&lt;section class=&quot;panel&quot;&gt;&lt;h2&gt;① 파일 불러오기&lt;/h2&gt;&lt;div class=&quot;inputs&quot;&gt;&lt;label class=&quot;file&quot;&gt;🎵 음원 선택 &lt;input accept=&quot;audio/*,video/mp4,video/webm&quot; id=&quot;audioFile&quot; type=&quot;file&quot;/&gt;&lt;/label&gt;&lt;label class=&quot;file&quot;&gt;🪧 썸네일 별도 선택 &lt;input accept=&quot;image/*&quot; id=&quot;thumbnailFile&quot; type=&quot;file&quot;/&gt;&lt;/label&gt;&lt;label class=&quot;file&quot;&gt;📦 본문 이미지 ZIP 선택 &lt;input accept=&quot;.zip,application/zip,application/x-zip-compressed&quot; id=&quot;imageZip&quot; type=&quot;file&quot;/&gt;&lt;/label&gt;&lt;label&gt;썸네일 표시 종료 (초) &lt;input id=&quot;thumbnailEnd&quot; max=&quot;120&quot; min=&quot;0&quot; step=&quot;0.1&quot; style=&quot;width:80px&quot; type=&quot;number&quot; value=&quot;16&quot;/&gt;&lt;/label&gt;&lt;span class=&quot;small&quot; id=&quot;thumbnailStatus&quot;&gt;썸네일은 처음에만 표시됩니다. 종료 시간을 보컬 시작에 맞추세요.&lt;/span&gt;&lt;label class=&quot;file&quot;&gt;🖼 이미지 여러 장 선택 &lt;input accept=&quot;image/png,image/jpeg,image/webp,image/gif,image/bmp,.png,.jpg,.jpeg,.webp,.gif,.bmp&quot; id=&quot;imageFiles&quot; multiple=&quot;&quot; type=&quot;file&quot;/&gt;&lt;/label&gt;&lt;button id=&quot;clearImages&quot; type=&quot;button&quot;&gt;🗑 전체 이미지 삭제&lt;/button&gt;&lt;span class=&quot;small&quot; id=&quot;fileInfo&quot;&gt;음원, 썸네일, 본문 이미지 ZIP을 선택할 수 있습니다.&lt;/span&gt;&lt;/div&gt;&lt;div class=&quot;small&quot; id=&quot;imagePickStatus&quot; style=&quot;margin-top:12px;color:#9fe3b1&quot;&gt;이미지를 선택하면 이곳에 사진과 파일명이 표시됩니다.&lt;/div&gt;
 &lt;div class=&quot;image-pick-preview&quot; id=&quot;imagePickPreview&quot;&gt;&lt;/div&gt;
 &lt;p class=&quot;small&quot;&gt;이미지 이름 앞에 01~24 번호를 붙이면 정확히 순서대로 정렬돼요. 영상 파일은 음원 추출이 가능한 브라우저에서만 지원됩니다.&lt;/p&gt;&lt;div class=&quot;row&quot; style=&quot;padding:10px;border:2px solid #d9a335;border-radius:10px;margin:12px 0&quot;&gt;&lt;label class=&quot;file&quot; style=&quot;background:#d9a335;color:#171717;font-weight:700&quot;&gt;🎬 영상 파일 추가 (MP4/WebM) &lt;input accept=&quot;video/mp4,video/webm,video/*&quot; id=&quot;extraVideosQuick&quot; multiple=&quot;&quot; type=&quot;file&quot;/&gt;&lt;/label&gt;&lt;button id=&quot;goVideoClips&quot; type=&quot;button&quot;&gt;🎞 영상 배치·길이 설정으로 이동 ↓&lt;/button&gt;&lt;button id=&quot;goSubSettings&quot; type=&quot;button&quot;&gt;💬 자막 디자인 설정으로 이동 ↓&lt;/button&gt;&lt;/div&gt;&lt;/section&gt;
@@ -1263,11 +1263,11 @@ setTimeout(update,0);
 &lt;head&gt;
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
-&lt;title&gt;Daily Mellow 타임트랙 생성기&lt;/title&gt;
+&lt;title&gt;타임트랙 생성기&lt;/title&gt;
 &lt;style&gt;
 :root{
-  --bg:#f6f3ee; --card:#fff; --text:#20242a; --muted:#6b7280;
-  --line:#e5e7eb; --dark:#111827; --soft:#f1f5f9;
+  --bg:#11151d; --card:#1c2532; --text:#edf0f6; --muted:#aebbd0;
+  --line:#344254; --dark:#d9a335; --soft:#263549;
 }
 *{box-sizing:border-box}
 body{
@@ -1284,42 +1284,44 @@ h1{margin:0 0 8px;font-size:28px}
 button,.pick{
   font:inherit;border:0;border-radius:12px;padding:11px 14px;cursor:pointer
 }
-.primary,.pick{background:var(--dark);color:#fff}
+.primary,.pick{background:var(--dark);color:#1c2532}
 .secondary{background:var(--soft);color:var(--text)}
-.danger{background:#fff1f2;color:#be123c}
+.danger{background:#492a35;color:#ffb3c2}
 .actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}
 .drop{
-  border:2px dashed #cbd5e1;border-radius:16px;padding:26px;text-align:center;
-  background:#fafafa
+  border:2px dashed #53657a;border-radius:16px;padding:26px;text-align:center;
+  background:#121c28
 }
 .track{
   display:grid;grid-template-columns:44px 1fr 105px 46px;gap:8px;
-  align-items:center;padding:8px 0;border-bottom:1px solid #f0f2f5
+  align-items:center;padding:8px 0;border-bottom:1px solid #3a4859
 }
 .track:last-child{border-bottom:0}
 .track input{
-  width:100%;padding:10px;border:1px solid #d1d5db;border-radius:10px;font:inherit
+  width:100%;padding:10px;border:1px solid #56677e;border-radius:10px;font:inherit
 }
-.idx{font-weight:700;color:#64748b;text-align:center}
+.idx{font-weight:700;color:#aebbd0;text-align:center}
 textarea{
-  width:100%;min-height:230px;resize:vertical;border:1px solid #d1d5db;
+  width:100%;min-height:230px;resize:vertical;border:1px solid #56677e;
   border-radius:12px;padding:12px;font:inherit;line-height:1.65
 }
 .status{
-  padding:12px;border-radius:12px;background:#f8fafc;color:#475569;
+  padding:12px;border-radius:12px;background:#121c28;color:#aebbd0;
   white-space:pre-line;margin-top:12px
 }
-.ok{background:#ecfdf5;color:#166534}
+.ok{background:#203c32;color:#8fe3ae}
 .small{font-size:13px;color:var(--muted);line-height:1.55}
 @media(max-width:680px){
   .track{grid-template-columns:36px 1fr 92px 42px}
   h1{font-size:23px}
 }
+
+:root{color-scheme:dark}.primary,.pick{color:#171717}.secondary{border:1px solid #56677e}.track input,textarea{background:#263549;color:#edf0f6}textarea::placeholder{color:#aebbd0}
 &lt;/style&gt;
 &lt;/head&gt;
 &lt;body&gt;
 &lt;div class=&quot;wrap&quot;&gt;
-  &lt;h1&gt;🎧 Daily Mellow 타임트랙 생성기&lt;/h1&gt;
+  &lt;h1&gt;🎧 타임트랙 생성기&lt;/h1&gt;
   &lt;div class=&quot;sub&quot;&gt;
     MP3·M4A·WAV·MP4 파일을 여러 개 넣으면 재생시간을 자동으로 읽고,
     YouTube 설명란에 붙여 넣을 TRACKLIST를 만들어줍니다.
@@ -1365,15 +1367,15 @@ textarea{
 &lt;/div&gt;
 
 &lt;script&gt;
-const fileInput=document.getElementById('files');
-const tracksEl=document.getElementById('tracks');
-const outEl=document.getElementById('out');
-const statusEl=document.getElementById('status');
+const fileInput=document.getElementById(&#x27;files&#x27;);
+const tracksEl=document.getElementById(&#x27;tracks&#x27;);
+const outEl=document.getElementById(&#x27;out&#x27;);
+const statusEl=document.getElementById(&#x27;status&#x27;);
 let items=[];
 
 function esc(s){
-  return String(s).replace(/[&amp;&lt;&gt;&quot;']/g,m=&gt;({
-    '&amp;':'&amp;amp;','&lt;':'&amp;lt;','&gt;':'&amp;gt;','&quot;':'&amp;quot;',&quot;'&quot;:'&amp;#39;'
+  return String(s).replace(/[&amp;&lt;&gt;&quot;&#x27;]/g,m=&gt;({
+    &#x27;&amp;&#x27;:&#x27;&amp;amp;&#x27;,&#x27;&lt;&#x27;:&#x27;&amp;lt;&#x27;,&#x27;&gt;&#x27;:&#x27;&amp;gt;&#x27;,&#x27;&quot;&#x27;:&#x27;&amp;quot;&#x27;,&quot;&#x27;&quot;:&#x27;&amp;#39;&#x27;
   }[m]));
 }
 function fmt(sec){
@@ -1382,15 +1384,15 @@ function fmt(sec){
   const m=Math.floor((sec%3600)/60);
   const s=sec%60;
   return h&gt;0
-    ? `${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`
-    : `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    ? `${String(h).padStart(2,&#x27;0&#x27;)}:${String(m).padStart(2,&#x27;0&#x27;)}:${String(s).padStart(2,&#x27;0&#x27;)}`
+    : `${String(m).padStart(2,&#x27;0&#x27;)}:${String(s).padStart(2,&#x27;0&#x27;)}`;
 }
 function getDuration(file){
   return new Promise(resolve=&gt;{
     const url=URL.createObjectURL(file);
-    const isVideo=file.type.startsWith('video/') || file.name.toLowerCase().endsWith('.mp4');
-    const media=document.createElement(isVideo?'video':'audio');
-    media.preload='metadata';
+    const isVideo=file.type.startsWith(&#x27;video/&#x27;) || file.name.toLowerCase().endsWith(&#x27;.mp4&#x27;);
+    const media=document.createElement(isVideo?&#x27;video&#x27;:&#x27;audio&#x27;);
+    media.preload=&#x27;metadata&#x27;;
     media.onloadedmetadata=()=&gt;{
       const d=Number.isFinite(media.duration)?media.duration:0;
       URL.revokeObjectURL(url);
@@ -1405,26 +1407,26 @@ function getDuration(file){
 }
 async function loadFiles(files){
   items=[];
-  statusEl.className='status';
+  statusEl.className=&#x27;status&#x27;;
   for(let i=0;i&lt;files.length;i++){
     statusEl.textContent=`${i+1}/${files.length} 재생시간 분석 중: ${files[i].name}`;
     const d=await getDuration(files[i]);
     items.push({
       file:files[i],
-      title:files[i].name.replace(/\.[^.]+$/,''),
+      title:files[i].name.replace(/\.[^.]+$/,&#x27;&#x27;),
       duration:d
     });
   }
   render();
   generate();
-  statusEl.className='status ok';
+  statusEl.className=&#x27;status ok&#x27;;
   statusEl.textContent=`${items.length}개 파일 불러오기 완료 ✓`;
 }
 function render(){
-  tracksEl.innerHTML='';
+  tracksEl.innerHTML=&#x27;&#x27;;
   items.forEach((it,i)=&gt;{
-    const row=document.createElement('div');
-    row.className='track';
+    const row=document.createElement(&#x27;div&#x27;);
+    row.className=&#x27;track&#x27;;
     row.innerHTML=`
       &lt;div class=&quot;idx&quot;&gt;${i+1}&lt;/div&gt;
       &lt;input class=&quot;title&quot; value=&quot;${esc(it.title)}&quot;&gt;
@@ -1434,14 +1436,14 @@ function render(){
         &lt;button class=&quot;secondary up&quot;&gt;▲ 위로&lt;/button&gt;
         &lt;button class=&quot;secondary down&quot;&gt;▼ 아래로&lt;/button&gt;
       &lt;/div&gt;`;
-    row.querySelector('.title').oninput=e=&gt;{
+    row.querySelector(&#x27;.title&#x27;).oninput=e=&gt;{
       items[i].title=e.target.value; generate();
     };
-    row.querySelector('.del').onclick=()=&gt;{
+    row.querySelector(&#x27;.del&#x27;).onclick=()=&gt;{
       items.splice(i,1); render(); generate();
     };
-    row.querySelector('.up').onclick=()=&gt;move(i,-1);
-    row.querySelector('.down').onclick=()=&gt;move(i,1);
+    row.querySelector(&#x27;.up&#x27;).onclick=()=&gt;move(i,-1);
+    row.querySelector(&#x27;.down&#x27;).onclick=()=&gt;move(i,1);
     tracksEl.appendChild(row);
   });
 }
@@ -1453,54 +1455,54 @@ function move(i,d){
 }
 function generate(){
   let start=0;
-  const lines=['🎧 TRACKLIST',''];
+  const lines=[&#x27;🎧 TRACKLIST&#x27;,&#x27;&#x27;];
   for(const it of items){
     lines.push(`${fmt(start)} ${it.title}`);
     start+=it.duration||0;
   }
-  outEl.value=lines.join('\n');
+  outEl.value=lines.join(&#x27;\n&#x27;);
 }
 fileInput.onchange=e=&gt;loadFiles([...e.target.files]);
 
-document.getElementById('gen').onclick=generate;
-document.getElementById('clear').onclick=()=&gt;{
-  items=[]; render(); outEl.value=''; fileInput.value='';
-  statusEl.className='status'; statusEl.textContent='비웠습니다.';
+document.getElementById(&#x27;gen&#x27;).onclick=generate;
+document.getElementById(&#x27;clear&#x27;).onclick=()=&gt;{
+  items=[]; render(); outEl.value=&#x27;&#x27;; fileInput.value=&#x27;&#x27;;
+  statusEl.className=&#x27;status&#x27;; statusEl.textContent=&#x27;비웠습니다.&#x27;;
 };
-document.getElementById('copy').onclick=async()=&gt;{
+document.getElementById(&#x27;copy&#x27;).onclick=async()=&gt;{
   if(!outEl.value)generate();
   try{
     await navigator.clipboard.writeText(outEl.value);
-    statusEl.className='status ok';
-    statusEl.textContent='타임트랙 복사 완료 ✓';
+    statusEl.className=&#x27;status ok&#x27;;
+    statusEl.textContent=&#x27;타임트랙 복사 완료 ✓&#x27;;
   }catch{
     outEl.select();
-    document.execCommand('copy');
-    statusEl.className='status ok';
-    statusEl.textContent='타임트랙 복사 완료 ✓';
+    document.execCommand(&#x27;copy&#x27;);
+    statusEl.className=&#x27;status ok&#x27;;
+    statusEl.textContent=&#x27;타임트랙 복사 완료 ✓&#x27;;
   }
 };
-document.getElementById('saveTxt').onclick=()=&gt;{
+document.getElementById(&#x27;saveTxt&#x27;).onclick=()=&gt;{
   if(!outEl.value)generate();
-  const blob=new Blob([outEl.value],{type:'text/plain;charset=utf-8'});
-  const a=document.createElement('a');
+  const blob=new Blob([outEl.value],{type:&#x27;text/plain;charset=utf-8&#x27;});
+  const a=document.createElement(&#x27;a&#x27;);
   a.href=URL.createObjectURL(blob);
-  a.download='Daily_Mellow_TRACKLIST.txt';
+  a.download=&#x27;Daily_Mellow_TRACKLIST.txt&#x27;;
   a.click();
   setTimeout(()=&gt;URL.revokeObjectURL(a.href),1000);
 };
 
-const drop=document.getElementById('drop');
-['dragenter','dragover'].forEach(ev=&gt;drop.addEventListener(ev,e=&gt;{
-  e.preventDefault(); drop.style.background='#eef2ff';
+const drop=document.getElementById(&#x27;drop&#x27;);
+[&#x27;dragenter&#x27;,&#x27;dragover&#x27;].forEach(ev=&gt;drop.addEventListener(ev,e=&gt;{
+  e.preventDefault(); drop.style.background=&#x27;#374b59&#x27;;
 }));
-['dragleave','drop'].forEach(ev=&gt;drop.addEventListener(ev,e=&gt;{
-  e.preventDefault(); drop.style.background='#fafafa';
+[&#x27;dragleave&#x27;,&#x27;drop&#x27;].forEach(ev=&gt;drop.addEventListener(ev,e=&gt;{
+  e.preventDefault(); drop.style.background=&#x27;#121c28&#x27;;
 }));
-drop.addEventListener('drop',e=&gt;{
+drop.addEventListener(&#x27;drop&#x27;,e=&gt;{
   const fs=[...e.dataTransfer.files].filter(f=&gt;{
     const n=f.name.toLowerCase();
-    return n.endsWith('.mp3')||n.endsWith('.m4a')||n.endsWith('.wav')||n.endsWith('.mp4');
+    return n.endsWith(&#x27;.mp3&#x27;)||n.endsWith(&#x27;.m4a&#x27;)||n.endsWith(&#x27;.wav&#x27;)||n.endsWith(&#x27;.mp4&#x27;);
   });
   if(fs.length)loadFiles(fs);
 });
