@@ -1,0 +1,161 @@
+#chyThemeToggle {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  border: 1px solid var(--edge);
+  border-radius: 9px;
+  background: var(--nav);
+  color: var(--text);
+  padding: 7px 11px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+html[data-chy-theme="light"] {
+  color-scheme: light;
+  --bg: #eef6f5;
+  --nav: #fff;
+  --edge: #bed8d5;
+  --text: #173c3e;
+  --sub: #435e61;
+  --accent: #087568;
+  --light-panel: #fff;
+  --light-muted: #e1f1ee;
+  --light-button: #087568;
+  background: var(--bg);
+  color: var(--text);
+  accent-color: var(--accent);
+}
+
+html[data-chy-theme="light"] body {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+}
+
+html[data-chy-theme="light"] :is(
+  header, .top, .panel, .card, .scene-card, .image-item, .quick-start > div,
+  details.workspace-menu, .preview-panel, .project-controls, dialog,
+  #ytPanel, #ytPanel section, #chyAuthStatus, #chyUploadBar, #fxPanel,
+  #autoFxBar, #fxRegion, .lyric-sub-column, .status, .clock
+) {
+  background: var(--light-panel) !important;
+  color: var(--text) !important;
+  border-color: var(--edge) !important;
+}
+
+html[data-chy-theme="light"] :is(
+  div, section, details, label, span
+)[style*="background:"]:not(.preview, .scene-thumb, .image-pick-preview) {
+  background: var(--light-panel) !important;
+}
+
+html[data-chy-theme="light"] :is(div, section, input, textarea, select, button, label)[style*="border:"] {
+  border-color: var(--edge) !important;
+}
+
+html[data-chy-theme="light"] :is(
+  input:not([type="color"], [type="range"], [type="checkbox"], [type="radio"]),
+  textarea, select
+) {
+  background: var(--light-panel) !important;
+  color: var(--text) !important;
+  border-color: var(--edge) !important;
+}
+
+html[data-chy-theme="light"] input[type="file"]::file-selector-button {
+  color: var(--text);
+  background: var(--light-muted);
+  border: 1px solid var(--edge);
+  border-radius: 5px;
+}
+
+html[data-chy-theme="light"] :is(input[type="range"], progress) {
+  accent-color: var(--accent) !important;
+}
+
+html[data-chy-theme="light"] progress::-webkit-progress-bar {
+  background: var(--light-muted);
+}
+
+html[data-chy-theme="light"] progress::-webkit-progress-value {
+  background: var(--light-button);
+}
+
+html[data-chy-theme="light"] :is(
+  button, .primary, .pick, .file, .shop-links a, .chy-sns-icons a
+) {
+  background: var(--light-button) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}
+
+html[data-chy-theme="light"] :is(button, .primary, .pick, .file):hover:not(:disabled) {
+  filter: brightness(.93);
+}
+
+html[data-chy-theme="light"] :is(
+  .nav button, .nav .ai-link, .shop-links a, button.secondary, .preset-option,
+  .mv7-toggle, #chyThemeToggle, .chy-sns-disabled, .pill, .idx, .menu-number, .drop,
+  .scene-card .index, th
+) {
+  background: var(--light-muted) !important;
+  color: var(--text) !important;
+  border-color: var(--edge) !important;
+}
+
+html[data-chy-theme="light"] :is(
+  [aria-selected="true"], .preset-option[aria-pressed="true"], .workspace-menu[open] > summary,
+  tr.active, #rows tr:hover
+) {
+  background: #cbeee7 !important;
+  color: #105e57 !important;
+  border-color: #398c82 !important;
+}
+
+html[data-chy-theme="light"] :is(
+  .hint, .small, small, .sub, .foot, .fxhint, label:not(.file, .pick), summary, header p,
+  .workflow-preview-title, .setting-divider, .clock, .scene-name, .filename, .note,
+  .snsUploadState, .chy-sns, .nav .desc, #aiStatus, #chyAuthNote, #ytAccount,
+  #chyAuthStatus .authGrid b, #ytPanel .snsStageTitle, .scene-card .index,
+  div[style*="color:"], span[style*="color:"]
+) {
+  color: var(--sub) !important;
+}
+
+html[data-chy-theme="light"] a:not(.ai-link, .shop-links a, .chy-sns-icons a),
+html[data-chy-theme="light"] .workspace-menu summary::after {
+  color: var(--accent);
+}
+
+html[data-chy-theme="light"] :is(td, th, hr, .tablewrap, .note, .shop-links) {
+  border-color: var(--edge) !important;
+}
+
+html[data-chy-theme="light"] :is(.warn, .danger) {
+  color: #85223e !important;
+  background: #ffe8ee !important;
+}
+
+html[data-chy-theme="light"] :is(.good, .ok) {
+  color: #17613b !important;
+}
+
+html[data-chy-theme="light"] #ytPanel::backdrop {
+  background: rgb(17 43 42 / 54%);
+}
+
+html[data-chy-theme="light"] #ytPanel .snsStageTitle {
+  background: var(--light-muted) !important;
+  color: var(--text) !important;
+  border-color: var(--edge) !important;
+}
+
+html[data-chy-theme="light"] :focus-visible {
+  outline: 2px solid #087568;
+  outline-offset: 2px;
+}
+
+@media (max-width: 700px) {
+  #chyThemeToggle { padding: 5px 8px; font-size: 12px; }
+}
