@@ -1580,9 +1580,14 @@ for(const line of raw.split(/\r?\n/)){const p=line.split(&#x27;|&#x27;).map(x=&g
 out.sort((a,b)=&gt;a.start-b.start);for(let i=0;i&lt;out.length;i++)if(!Number.isFinite(out[i].end))out[i].end=out[i+1]?.start??Infinity;return out;
 }
 function status(t){$(&#x27;status&#x27;).textContent=t}
-$(&#x27;apply&#x27;).onclick=()=&gt;{entries=parse($(&#x27;lyrics&#x27;).value);$(&#x27;lyricStatus&#x27;).textContent=entries.length+&#x27;개 가사 구간 적용&#x27;;if(englishEntries.length&amp;&amp;entries.length)$(&#x27;subtitleMode&#x27;).value=&#x27;both&#x27;;lyricImageAssignments=[];refreshLyricImageTable();draw(elapsed)};
-$(&#x27;englishApply&#x27;).onclick=()=&gt;{englishEntries=parse($(&#x27;englishLyrics&#x27;).value);if(englishEntries.length){$(&#x27;subtitleMode&#x27;).value=entries.length?&#x27;both&#x27;:&#x27;en&#x27;;$(&#x27;englishStatus&#x27;).textContent=&#x27;✅ 영어 자막 &#x27;+englishEntries.length+&#x27;개 적용 · 표시 방식: &#x27;+(entries.length?&#x27;한국어 + 영어 동시&#x27;:&#x27;영어만&#x27;)+&#x27; · 첫 자막 &#x27;+fmt(englishEntries[0].start)+&#x27;부터&#x27;;}else{$(&#x27;englishStatus&#x27;).textContent=&#x27;⚠ 영어 자막 0개 · SRT 시간 형식(00:00:01,000 --&gt; 00:00:04,000)을 확인하세요.&#x27;;}refreshLyricImageTable();draw(elapsed)};
+$(&#x27;apply&#x27;).onclick=()=&gt;{entries=parse($(&#x27;lyrics&#x27;).value);$(&#x27;lyricStatus&#x27;).textContent=entries.length+&#x27;개 가사 구간 적용&#x27;;if(englishEntries.length&amp;&amp;entries.length)setLyricSubtitleMode(&#x27;both&#x27;);lyricImageAssignments=[];refreshLyricImageTable();draw(elapsed)};
+$(&#x27;englishApply&#x27;).onclick=()=&gt;{englishEntries=parse($(&#x27;englishLyrics&#x27;).value);if(englishEntries.length){setLyricSubtitleMode(entries.length?&#x27;both&#x27;:&#x27;en&#x27;);$(&#x27;englishStatus&#x27;).textContent=&#x27;✅ 영어 자막 &#x27;+englishEntries.length+&#x27;개 적용 · 표시 방식: &#x27;+(entries.length?&#x27;한국어 + 영어 동시&#x27;:&#x27;영어만&#x27;)+&#x27; · 첫 자막 &#x27;+fmt(englishEntries[0].start)+&#x27;부터&#x27;;}else{$(&#x27;englishStatus&#x27;).textContent=&#x27;⚠ 영어 자막 0개 · SRT 시간 형식(00:00:01,000 --&gt; 00:00:04,000)을 확인하세요.&#x27;;}refreshLyricImageTable();draw(elapsed)};
 $(&#x27;englishFile&#x27;).onchange=async e=&gt;{const f=e.target.files[0];if(f){$(&#x27;englishLyrics&#x27;).value=await f.text();$(&#x27;englishApply&#x27;).click()}};
+function setLyricSubtitleMode(mode){
+ const modeField=$(&#x27;subtitleMode&#x27;);
+ modeField.value=mode;
+ modeField.dispatchEvent(new Event(&#x27;change&#x27;,{bubbles:true}));
+}
 $(&#x27;subtitleMode&#x27;).onchange=()=&gt;draw(elapsed);
 [&#x27;englishColor&#x27;,&#x27;englishSize&#x27;,&#x27;subtitleGap&#x27;].forEach(id=&gt;$(id).addEventListener(&#x27;input&#x27;,()=&gt;draw(elapsed)));
 $(&#x27;lyricsFile&#x27;).onchange=async e=&gt;{const f=e.target.files[0];if(f){$(&#x27;lyrics&#x27;).value=await f.text();$(&#x27;apply&#x27;).click()}};
@@ -1823,11 +1828,11 @@ function drawVerticalAlbum(t){
  ctx.textAlign=&#x27;center&#x27;;ctx.textBaseline=&#x27;middle&#x27;;ctx.fillStyle=&#x27;#f8f5f9&#x27;;ctx.font=&#x27;bold &#x27;+Math.round(w*.041)+&#x27;px &quot;Malgun Gothic&quot;,sans-serif&#x27;;ctx.fillText(title.slice(0,36),cx,h*.085,w*.88);
  const mode=$(&#x27;subtitleMode&#x27;).value,ko=entries.find(e=&gt;t&gt;=e.start&amp;&amp;t&lt;e.end),en=englishEntries.find(e=&gt;t&gt;=e.start&amp;&amp;t&lt;e.end);
  if(!interval){const main=mode===&#x27;en&#x27;?en:ko,secondary=mode===&#x27;both&#x27;?en:null;
- if(main){const fs=Math.max(20,Math.round(w*Number($(&#x27;fontSize&#x27;).value)/100*.8));const lines=wrap(main.text,w*.88,&#x27;bold &#x27;+fs+&#x27;px &quot;Malgun Gothic&quot;,sans-serif&#x27;).slice(0,3);
- const baseY=h*(100-Number($(&#x27;textY&#x27;).value))/100;ctx.fillStyle=$(&#x27;textColor&#x27;).value;ctx.font=&#x27;bold &#x27;+fs+&#x27;px &quot;Malgun Gothic&quot;,sans-serif&#x27;;lines.forEach((line,i)=&gt;ctx.fillText(line,cx,baseY+(i-(lines.length-1)/2)*fs*1.3,w*.9));
+ if(main){const fs=Math.max(20,Math.round(w*Number($(mode===&#x27;en&#x27;?&#x27;englishSize&#x27;:&#x27;fontSize&#x27;).value)/100*.8));const lines=wrap(main.text,w*.88,&#x27;bold &#x27;+fs+&#x27;px &quot;Malgun Gothic&quot;,sans-serif&#x27;).slice(0,3);
+ const baseY=h*(100-Number($(&#x27;textY&#x27;).value))/100;ctx.fillStyle=$(mode===&#x27;en&#x27;?&#x27;englishColor&#x27;:&#x27;textColor&#x27;).value;ctx.font=&#x27;bold &#x27;+fs+&#x27;px &quot;Malgun Gothic&quot;,sans-serif&#x27;;if(mode===&#x27;en&#x27;&amp;&amp;$(&#x27;animation&#x27;).value===&#x27;fade&#x27;)ctx.globalAlpha=clamp((t-main.start)/.5,0,1);lines.forEach((line,i)=&gt;ctx.fillText(line,cx,baseY+(i-(lines.length-1)/2)*fs*1.3,w*.9));
  const mainBottom=Math.max(...lines.map((line,i)=&gt;baseY+(i-(lines.length-1)/2)*fs*1.3+lyricEdge(line,&#x27;actualBoundingBoxDescent&#x27;)));
  if(secondary){const es=Math.max(15,Math.round(w*Number($(&#x27;englishSize&#x27;).value)/100*.8));ctx.font=&#x27;bold &#x27;+es+&#x27;px Arial,sans-serif&#x27;;ctx.fillStyle=$(&#x27;englishColor&#x27;).value;ctx.fillText(secondary.text,cx,mainBottom+lyricEdge(secondary.text,&#x27;actualBoundingBoxAscent&#x27;)+h*Number($(&#x27;subtitleGap&#x27;).value)/100,w*.88)}}}
- const y=h*.93,progress=duration&gt;0?Math.min(1,Math.max(0,t/duration)):0;
+ ctx.globalAlpha=1;const y=h*.93,progress=duration&gt;0?Math.min(1,Math.max(0,t/duration)):0;
  ctx.fillStyle=&#x27;rgba(255,255,255,.3)&#x27;;ctx.fillRect(w*.12,y,w*.76,Math.max(2,w*.003));ctx.fillStyle=$(&#x27;vizColor&#x27;).value;ctx.fillRect(w*.12,y,w*.76*progress,Math.max(2,w*.003));
  ctx.font=Math.round(w*.025)+&#x27;px Arial&#x27;;ctx.fillStyle=&#x27;#e9e1e8&#x27;;ctx.textAlign=&#x27;left&#x27;;ctx.fillText(fmt(t),w*.12,y+h*.018);ctx.textAlign=&#x27;right&#x27;;ctx.fillText(fmt(duration),w*.88,y+h*.018);
  ctx.restore();
@@ -1876,7 +1881,7 @@ function drawAlbumPlayer(t){$(&#x27;albumChannelCustom&#x27;).style.display=$(&#
  // Song title and player controls.
  const title=$(&#x27;lyricSongTitle&#x27;)?.value.trim()||($(&#x27;music&#x27;)?.files?.[0]?.name||&#x27;MY MUSIC&#x27;).replace(/\.[^.]+$/,&#x27;&#x27;).replace(/^\d+[.\s_-]+/,&#x27;&#x27;);
  const textColor=$(&#x27;textColor&#x27;).value,enColor=$(&#x27;englishColor&#x27;).value;
- const base=Math.max(17,Math.round(w*Number($(&#x27;fontSize&#x27;).value)/100*.47));
+ const base=Math.max(17,Math.round(w*Number($($(&#x27;subtitleMode&#x27;).value===&#x27;en&#x27;?&#x27;englishSize&#x27;:&#x27;fontSize&#x27;).value)/100*.47));
  const enSize=Math.max(13,Math.round(w*Number($(&#x27;englishSize&#x27;).value)/100*.43));
  ctx.textAlign=&#x27;left&#x27;;ctx.textBaseline=&#x27;middle&#x27;;ctx.fillStyle=&#x27;#fff&#x27;;ctx.font=&#x27;bold &#x27;+Math.round(Math.max(20,artSize*.075))+&#x27;px &quot;Malgun Gothic&quot;,sans-serif&#x27;;
  const name=title.length&gt;35?title.slice(0,34)+&#x27;…&#x27;:title;ctx.fillText(name,artX,artY+artSize+artSize*.115,artSize*1.25);
@@ -2086,9 +2091,59 @@ async function setup(){if(!audioURL)throw Error(&#x27;음악 파일을 먼저 �
 function loop(){if(!playing)return;manualImage=-1;const t=clamp(audio?.currentTime||0,0,duration);updateTime(t);draw(t);if(t&gt;=activeRange.end||audio?.ended){finish();return}raf=requestAnimationFrame(loop)}
 function cleanup(){interludeVideos.forEach(x=&gt;x.video.pause());playing=false;cancelAnimationFrame(raf);if(audio){audio.pause();audio.removeAttribute(&#x27;src&#x27;);audio.load();audio=null}if(ac){ac.close().catch(()=&gt;{});ac=null}source=null;analyser=null;destination=null;$(&#x27;play&#x27;).disabled=false;$(&#x27;export&#x27;).disabled=false;lockRange(false);draw(elapsed)}
 function finish(){if(!playing)return;playing=false;cancelAnimationFrame(raf);if(recorder&amp;&amp;recorder.state!==&#x27;inactive&#x27;){recorder.stop()}else{cleanup();status(&#x27;미리보기가 종료됐습니다.&#x27;)}}
-$(&#x27;stop&#x27;).onclick=()=&gt;{if(recorder&amp;&amp;recorder.state!==&#x27;inactive&#x27;){finish();status(&#x27;녹화를 중지했습니다.&#x27;)}else{cleanup();status(&#x27;중지했습니다.&#x27;)}};
+$(&#x27;stop&#x27;).onclick=()=&gt;{if(mp4Job){mp4Job.abort();return;}if(recorder&amp;&amp;recorder.state!==&#x27;inactive&#x27;){finish();status(&#x27;녹화를 중지했습니다.&#x27;)}else{cleanup();status(&#x27;중지했습니다.&#x27;)}};
 $(&#x27;play&#x27;).onclick=async()=&gt;{try{cleanup();status(&#x27;음악 준비 중…&#x27;);manualImage=-1;recording=false;await setup();$(&#x27;play&#x27;).disabled=true;$(&#x27;export&#x27;).disabled=true;playing=true;await audio.play();loop();status(&#x27;미리보기 재생 중&#x27;)}catch(e){cleanup();status(&#x27;오류: &#x27;+e.message)}};
-$(&#x27;export&#x27;).onclick=async()=&gt;{if([&#x27;mp3&#x27;,&#x27;wav&#x27;].includes(exportFormat())){try{if(!audioURL)throw Error(&#x27;음원을 선택하세요.&#x27;);const r=getRange();lockRange(true);try{await exportAudio(audioURL,r.start,r.end-r.start)}finally{lockRange(false)};status(&#x27;음원 저장 완료&#x27;)}catch(e){status(e.message)}return;}try{const format=exportFormat(),fileName=lyricOutputName(format,&#x27;Lyric_Video_&#x27;+$(&#x27;ratio&#x27;).value);cleanup();status(&#x27;녹화 준비 중…&#x27;);manualImage=-1;recording=true;resize();await setup();draw(activeRange.start);const vs=canvas.captureStream(30),stream=new MediaStream([...vs.getVideoTracks(),...destination.stream.getAudioTracks()]);const mime=exportMime(format);if(!mime)throw Error(&#x27;브라우저가 WebM 녹화를 지원하지 않습니다.&#x27;);const chunks=[];recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:$(&#x27;quality&#x27;).value===&#x27;full&#x27;?12000000:4500000});recorder.ondataavailable=e=&gt;{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=&gt;{const blob=new Blob(chunks,{type:mime});if(blob.size)document.dispatchEvent(new CustomEvent(&#x27;lyric-render-complete&#x27;,{detail:{blob,fileName}}));const url=URL.createObjectURL(blob),a=document.createElement(&#x27;a&#x27;);a.href=url;a.download=fileName;a.click();setTimeout(()=&gt;URL.revokeObjectURL(url),60000);stream.getTracks().forEach(t=&gt;t.stop());recorder=null;recording=false;cleanup();status(&#x27;리릭비디오 저장 완료 · &#x27;+(activeRange.end-activeRange.start).toFixed(1)+&#x27;초 목표 길이 (파일 재생 확인 필요)&#x27;)};recorder.start(1000);$(&#x27;export&#x27;).disabled=true;$(&#x27;play&#x27;).disabled=true;playing=true;await audio.play();loop();status(&#x27;리릭비디오 녹화 중…&#x27;)}catch(e){if(recorder&amp;&amp;recorder.state!==&#x27;inactive&#x27;)recorder.stop();recording=false;cleanup();status(&#x27;오류: &#x27;+e.message)}};
+let mp4Job;
+async function exportTimedMp4(){
+ if(mp4Job||recording)return;
+ if(!audioURL||(!cover&amp;&amp;!images.length)){status(&#x27;음악과 썸네일 또는 본문 이미지를 먼저 선택해 주세요.&#x27;);return}
+ const controller=new AbortController();
+ mp4Job=controller;cleanup();recording=true;manualImage=-1;
+ $(&#x27;export&#x27;).disabled=true;$(&#x27;play&#x27;).disabled=true;$(&#x27;music&#x27;).disabled=true;lockRange(true);
+ let decoder;
+ try{
+  resize();status(&#x27;리릭비디오 MP4 준비 중…&#x27;);
+  const {encodeLyricMp4,createTimedWave}=await import(&#x27;./lyric-mp4-encoder.mjs&#x27;);
+  // OfflineAudioContext avoids opening an audio output stream during the long encode.
+  decoder=new OfflineAudioContext(2,1,48000);
+  const pcm=await decoder.decodeAudioData(await(await fetch(audioURL)).arrayBuffer());
+  controller.signal.throwIfAborted();
+  duration=pcm.duration;activeRange=getRange();
+  const name=lyricOutputName(&#x27;mp4&#x27;,&#x27;Lyric_Video_&#x27;+$(&#x27;ratio&#x27;).value);
+  const wave=createTimedWave(pcm);analyser=wave;
+  let lastPercent=-1;
+  status(&#x27;리릭비디오 MP4 만드는 중… 0%&#x27;);
+  const result=await encodeLyricMp4({canvas,pcm,start:activeRange.start,end:activeRange.end,
+    bitrate:$(&#x27;quality&#x27;).value===&#x27;full&#x27;?12000000:4500000,signal:controller.signal,
+    async drawFrame(t){
+      const item=videoInterludeAt(t);
+      if(item&amp;&amp;item.video.duration&gt;0){
+        const v=item.video,target=(t-item.start)%v.duration;
+        if(Math.abs(target-v.currentTime)&gt;.001){
+          await new Promise(resolve=&gt;{
+            const done=()=&gt;{clearTimeout(timeout);v.removeEventListener(&#x27;seeked&#x27;,done);resolve()};
+            const timeout=setTimeout(()=&gt;{v.removeEventListener(&#x27;seeked&#x27;,done);resolve()},5000);
+            v.addEventListener(&#x27;seeked&#x27;,done,{once:true});v.currentTime=target;
+          });
+        }
+      }
+      wave.setTime(t);updateTime(t);draw(t);
+      const percent=Math.floor(clamp((t-activeRange.start)/(activeRange.end-activeRange.start),0,1)*100);
+      if(percent!==lastPercent){lastPercent=percent;status(&#x27;리릭비디오 MP4 만드는 중… &#x27;+percent+&#x27;%&#x27;)}
+    }
+  });
+  const blob=result.blob;
+  updateTime(activeRange.end);
+  document.dispatchEvent(new CustomEvent(&#x27;lyric-render-complete&#x27;,{detail:{blob,fileName:name}}));
+  const url=URL.createObjectURL(blob),link=document.createElement(&#x27;a&#x27;);
+  link.href=url;link.download=name;link.click();setTimeout(()=&gt;URL.revokeObjectURL(url),60000);
+  status(&#x27;리릭비디오 저장 완료 · 길이 &#x27;+result.timeline.duration.toFixed(2)+&#x27;초&#x27;+(result.audioCodec===&#x27;aac&#x27;?&#x27;&#x27;:&#x27; · 이 브라우저는 AAC 미지원이라 Opus로 저장됨&#x27;));
+ }catch(error){status(controller.signal.aborted?&#x27;리릭비디오 저장을 취소했습니다.&#x27;:&#x27;오류: &#x27;+error.message)}
+ finally{
+  recording=false;mp4Job=null;$(&#x27;music&#x27;).disabled=false;cleanup();
+ }
+}
+$(&#x27;export&#x27;).onclick=async()=&gt;{if(exportFormat()===&#x27;mp4&#x27;){await exportTimedMp4();return;}if([&#x27;mp3&#x27;,&#x27;wav&#x27;].includes(exportFormat())){try{if(!audioURL)throw Error(&#x27;음원을 선택하세요.&#x27;);const r=getRange();lockRange(true);try{await exportAudio(audioURL,r.start,r.end-r.start)}finally{lockRange(false)};status(&#x27;음원 저장 완료&#x27;)}catch(e){status(e.message)}return;}try{const format=exportFormat(),fileName=lyricOutputName(format,&#x27;Lyric_Video_&#x27;+$(&#x27;ratio&#x27;).value);cleanup();status(&#x27;녹화 준비 중…&#x27;);manualImage=-1;recording=true;resize();await setup();draw(activeRange.start);const vs=canvas.captureStream(30),stream=new MediaStream([...vs.getVideoTracks(),...destination.stream.getAudioTracks()]);const mime=exportMime(format);if(!mime)throw Error(&#x27;브라우저가 WebM 녹화를 지원하지 않습니다.&#x27;);const chunks=[];recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:$(&#x27;quality&#x27;).value===&#x27;full&#x27;?12000000:4500000});recorder.ondataavailable=e=&gt;{if(e.data.size)chunks.push(e.data)};recorder.onstop=()=&gt;{const blob=new Blob(chunks,{type:mime});if(blob.size)document.dispatchEvent(new CustomEvent(&#x27;lyric-render-complete&#x27;,{detail:{blob,fileName}}));const url=URL.createObjectURL(blob),a=document.createElement(&#x27;a&#x27;);a.href=url;a.download=fileName;a.click();setTimeout(()=&gt;URL.revokeObjectURL(url),60000);stream.getTracks().forEach(t=&gt;t.stop());recorder=null;recording=false;cleanup();status(&#x27;리릭비디오 저장 완료 · &#x27;+(activeRange.end-activeRange.start).toFixed(1)+&#x27;초 목표 길이 (파일 재생 확인 필요)&#x27;)};recorder.start(1000);$(&#x27;export&#x27;).disabled=true;$(&#x27;play&#x27;).disabled=true;playing=true;await audio.play();loop();status(&#x27;리릭비디오 녹화 중…&#x27;)}catch(e){if(recorder&amp;&amp;recorder.state!==&#x27;inactive&#x27;)recorder.stop();recording=false;cleanup();status(&#x27;오류: &#x27;+e.message)}};
 resize();refreshLyricImageTable();draw(0);document.addEventListener(&#x27;input&#x27;,event=&gt;{if(event.target.id===&#x27;lyricSongTitle&#x27;&amp;&amp;!recording)draw(elapsed)});
 
 // Lyric project persistence. Audio is intentionally not embedded in JSON.
@@ -2262,33 +2317,55 @@ body.lyric-workspace{background:#101722;color:#eaf1fb}
   song.append(labelFor(songName.id, &#x27;곡명&#x27;), songRow);
   const preset = create(&#x27;div&#x27;);
   preset.append(create(&#x27;label&#x27;, &#x27;&#x27;, &#x27;자막 프리셋&#x27;));
-  const defaults = {fontSize:&#x27;3&#x27;, englishSize:&#x27;2.5&#x27;, subtitleGap:&#x27;1&#x27;, textY:&#x27;13&#x27;, textColor:&#x27;#ffffff&#x27;, englishColor:&#x27;#a6d7ff&#x27;, animation:&#x27;fade&#x27;};
+  const modeField = byId(&#x27;subtitleMode&#x27;);
   const presetButtons = new Map();
   const presetStatus = create(&#x27;div&#x27;, &#x27;hint&#x27;);
+  const fields = [&#x27;fontSize&#x27;,&#x27;englishSize&#x27;,&#x27;subtitleGap&#x27;,&#x27;textY&#x27;,&#x27;textColor&#x27;,&#x27;englishColor&#x27;,&#x27;animation&#x27;,&#x27;shade&#x27;];
+  const readSettings = () =&gt; Object.fromEntries(fields.map(id =&gt; [id,byId(id).value]));
+  const initial = readSettings();
+  const profiles = {
+    both: {...initial},
+    ko: {...initial},
+    en: {...initial,englishSize:&#x27;3.5&#x27;,textY:&#x27;10&#x27;}
+  };
+  let activeMode = modeField.value;
   function refreshPreset() {
-    const mode = byId(&#x27;subtitleMode&#x27;).value;
-    const custom = Object.entries(defaults).some(([id,value]) =&gt; byId(id).value !== value);
+    const mode = modeField.value;
     for (const [key,button] of presetButtons) button.setAttribute(&#x27;aria-pressed&#x27;, String(key === mode));
-    presetStatus.textContent = `한국어 ${byId(&#x27;fontSize&#x27;).value}% · 영어 ${byId(&#x27;englishSize&#x27;).value}% · 간격 ${byId(&#x27;subtitleGap&#x27;).value}% · 위치 ${byId(&#x27;textY&#x27;).value}%${custom ? &#x27; · 사용자 조정&#x27; : &#x27;&#x27;}`;
+    const position = byId(&#x27;textY&#x27;).value;
+    const korean = `한국어 ${byId(&#x27;fontSize&#x27;).value}%`;
+    const english = `영어 ${byId(&#x27;englishSize&#x27;).value}%`;
+    const gap = `간격 ${byId(&#x27;subtitleGap&#x27;).value}%`;
+    presetStatus.textContent = [mode!==&#x27;en&#x27;&amp;&amp;korean,mode!==&#x27;ko&#x27;&amp;&amp;english,mode===&#x27;both&#x27;&amp;&amp;gap,`위치 ${position}%`].filter(Boolean).join(&#x27; · &#x27;);
   }
-  for (const [mode,title] of [[&#x27;both&#x27;,&#x27;한·영 기본&#x27;],[&#x27;ko&#x27;,&#x27;한국어만&#x27;],[&#x27;en&#x27;,&#x27;영어만&#x27;]]) {
+  modeField.addEventListener(&#x27;change&#x27;, () =&gt; {
+    const mode = modeField.value;
+    if (mode !== activeMode) {
+      profiles[activeMode] = readSettings();
+      activeMode = mode;
+      for (const id of fields) byId(id).value = profiles[mode][id];
+      for (const id of fields) byId(id).dispatchEvent(new Event(&#x27;input&#x27;,{bubbles:true}));
+    }
+    refreshPreset();
+  });
+  document.addEventListener(&#x27;lyric-project-settings-loaded&#x27;, () =&gt; {
+    activeMode = modeField.value;
+    profiles[activeMode] = readSettings();
+    refreshPreset();
+  });
+  const options = [[&#x27;both&#x27;,&#x27;한·영 기본&#x27;],[&#x27;ko&#x27;,&#x27;한국어만&#x27;],[&#x27;en&#x27;,&#x27;영어만&#x27;]];
+  for (const [mode,title] of options) {
     const button = create(&#x27;button&#x27;,&#x27;preset-option&#x27;,title);
     button.type = &#x27;button&#x27;;
     button.onclick = () =&gt; {
-      const values = mode === &#x27;both&#x27; ? {...defaults, subtitleMode:mode} : {subtitleMode:mode};
-      for (const [id,value] of Object.entries(values)) {
-        const field = byId(id);
-        field.value = value;
-        field.dispatchEvent(new Event(&#x27;input&#x27;, {bubbles:true}));
-        field.dispatchEvent(new Event(&#x27;change&#x27;, {bubbles:true}));
-      }
-      refreshPreset();
+      modeField.value = mode;
+      modeField.dispatchEvent(new Event(&#x27;change&#x27;,{bubbles:true}));
     };
     presetButtons.set(mode,button);
     preset.append(button);
   }
   preset.append(presetStatus);
-  for (const id of [...Object.keys(defaults),&#x27;subtitleMode&#x27;]) {
+  for (const id of fields) {
     byId(id).addEventListener(&#x27;input&#x27;,refreshPreset);
     byId(id).addEventListener(&#x27;change&#x27;,refreshPreset);
   }
