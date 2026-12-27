@@ -87,6 +87,9 @@ export function renderDotSpectrum(ctx, frames, time, {palette, color, size, powe
   const unit = scale * size / 44;
   const cy = height - 48 * scale + height * (position - 97) / 100;
   const frame = Math.max(0, Math.min(frames.length / NB - 1, Math.floor(time * FPS + 1e-7)));
+  const customRgb = palette === 'custom'
+    ? [1, 3, 5].map(start => parseInt(color.slice(start, start + 2), 16)).join(',')
+    : null;
   ctx.save();
   for (let b = 0; b < NB; b++) {
     const u = b / (NB - 1);
@@ -106,7 +109,7 @@ export function renderDotSpectrum(ctx, frames, time, {palette, color, size, powe
       ctx.arc(x, y, 1.8 * unit, 0, Math.PI * 2);
       if (palette === 'gold') ctx.fillStyle = `hsla(${42 + 10*u},92%,${62 + 22*(1-d/MAX_DOTS)}%,${alpha})`;
       else if (palette === 'rainbow') ctx.fillStyle = `hsla(${18+300*u},90%,68%,${alpha})`;
-      else if (palette === 'custom') ctx.fillStyle = color;
+      else if (palette === 'custom') ctx.fillStyle = `rgba(${customRgb},${alpha})`;
       else ctx.fillStyle = `rgba(255,255,255,${alpha})`;
       ctx.fill();
     }
